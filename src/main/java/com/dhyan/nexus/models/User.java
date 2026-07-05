@@ -68,11 +68,11 @@ public class User {
         private String username;
         private String passwordHash;
         private String email;
-        private String bio;
-        private byte[] profilePic;
-        private LocalDateTime lastSeen;
+        private String bio = "";
+        private byte[] profilePic = null;
+        private LocalDateTime lastSeen = null;
         
-        public Builder(String username, String passwordHash, String email) {
+        public Builder(String email, String passwordHash, String username) {
             if(username==null || username.trim().isBlank()) {
                 throw new IllegalArgumentException("UserName Required!");
             }

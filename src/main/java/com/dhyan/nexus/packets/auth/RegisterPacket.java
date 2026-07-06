@@ -2,23 +2,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.dhyan.nexus.packets;
+package com.dhyan.nexus.packets.auth;
 
 import com.dhyan.nexus.enums.PacketType;
+import com.dhyan.nexus.packets.Packet;
 import java.time.LocalDateTime;
 
 /**
  *
  * @author Admin
  */
-public class LoginPacket extends Packet {
+public class RegisterPacket extends Packet {
     private final String email;
     private final String passwordHash;
+    private final String username;
 
-    public LoginPacket(int packetId, LocalDateTime timestamp, String email, String passwordHash) {
-        super(PacketType.LOGIN, packetId, timestamp);
+    public RegisterPacket(String email, String passwordHash, String username, int packetId, LocalDateTime timestamp) {
+        super(PacketType.REGISTER, packetId, timestamp);
         this.email = email;
         this.passwordHash = passwordHash;
+        this.username = username;
     }
 
     public String getEmail() {
@@ -27,5 +30,9 @@ public class LoginPacket extends Packet {
 
     public String getPasswordHash() {
         return passwordHash;
+    }
+
+    public String getUsername() {
+        return username;
     }
 }

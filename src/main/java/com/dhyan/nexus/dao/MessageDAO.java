@@ -4,10 +4,8 @@
  */
 package com.dhyan.nexus.dao;
 
-import com.dhyan.nexus.db.DBConnection;
 import com.dhyan.nexus.models.Message;
 import com.dhyan.nexus.models.MessageStatus;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -20,11 +18,7 @@ import java.util.List;
  *
  * @author Admin
  */
-public class MessageDAO {
-    private Connection conn() throws SQLException {
-        return DBConnection.getInstance().getConnection();
-    }
-    
+public class MessageDAO extends DAO {    
     public Message sendMessage(int senderId, int receiverId, String body, MessageStatus status) throws SQLException {
         String sql = "INSERT INTO messages(senderId, receiverId, body, status, timestamp) VALUES (?, ?, ?, ?, ?);";
         
@@ -55,7 +49,7 @@ public class MessageDAO {
             ps.setInt(1, messageId);
             try(ResultSet rs = ps.executeQuery()) {
                 if(rs.next()) {
-                    mapMessage(rs);
+                    return mapMessage(rs);
                 }
             }
         }

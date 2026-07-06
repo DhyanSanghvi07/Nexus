@@ -3,9 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.dhyan.nexus.dao;
-
-import com.dhyan.nexus.db.DBConnection;
-import java.sql.Connection;
 import java.sql.SQLException;
 import com.dhyan.nexus.models.User;
 import com.dhyan.nexus.util.PasswordUtil;
@@ -18,11 +15,7 @@ import java.time.LocalDateTime;
  *
  * @author Admin
  */
-public class UserDAO {
-    private Connection conn() throws SQLException {
-        return DBConnection.getInstance().getConnection();
-    }
-    
+public class UserDAO extends DAO{
     public User login(String email, String password) throws SQLException {
         String sql = "SELECT * FROM users where email = ?;";
         

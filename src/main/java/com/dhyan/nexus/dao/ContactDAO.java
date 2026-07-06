@@ -4,10 +4,8 @@
  */
 package com.dhyan.nexus.dao;
 
-import com.dhyan.nexus.db.DBConnection;
 import com.dhyan.nexus.models.Contact;
 import com.dhyan.nexus.models.ContactStatus;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -18,11 +16,7 @@ import java.util.List;
  *
  * @author Admin
  */
-public class ContactDAO {
-    private Connection conn() throws SQLException {
-        return DBConnection.getInstance().getConnection();
-    }
-    
+public class ContactDAO extends DAO {
     public Contact sendRequest(int requesterId, int recipientId) throws SQLException {
         if(requestExists(requesterId, recipientId)) return null;
         String sql = "INSERT INTO contacts(requesterId, recipientId, status) VALUES (?, ?, ?);";

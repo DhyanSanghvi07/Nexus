@@ -4,6 +4,8 @@
  */
 package com.dhyan.nexus.models;
 
+import com.dhyan.nexus.enums.ContactStatus;
+
 /**
  *
  * @author Admin

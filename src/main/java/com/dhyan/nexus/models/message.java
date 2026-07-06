@@ -4,6 +4,7 @@
  */
 package com.dhyan.nexus.models;
 
+import com.dhyan.nexus.enums.MessageStatus;
 import java.time.LocalDateTime;
 
 /**

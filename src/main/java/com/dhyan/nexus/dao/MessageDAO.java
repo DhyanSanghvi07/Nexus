@@ -5,7 +5,7 @@
 package com.dhyan.nexus.dao;
 
 import com.dhyan.nexus.models.Message;
-import com.dhyan.nexus.models.MessageStatus;
+import com.dhyan.nexus.enums.MessageStatus;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;

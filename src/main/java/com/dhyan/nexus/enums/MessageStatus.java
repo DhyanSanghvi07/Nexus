@@ -2,13 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Enum.java to edit this template
  */
-package com.dhyan.nexus.models;
+package com.dhyan.nexus.enums;
 
 /**
  *
  * @author Admin
  */
-public enum ContactStatus {
+public enum MessageStatus {
     PENDING,
-    ACCEPTED
+    DELIVERED,
+    SEEN
 }

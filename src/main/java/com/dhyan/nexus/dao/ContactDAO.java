@@ -5,7 +5,7 @@
 package com.dhyan.nexus.dao;
 
 import com.dhyan.nexus.models.Contact;
-import com.dhyan.nexus.models.ContactStatus;
+import com.dhyan.nexus.enums.ContactStatus;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;

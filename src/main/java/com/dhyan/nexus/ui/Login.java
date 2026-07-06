@@ -8,6 +8,7 @@ import com.dhyan.nexus.dao.UserDAO;
 import com.dhyan.nexus.models.User;
 import java.awt.Color;
 import java.sql.SQLException;
+import com.dhyan.nexus.util.ValidationUtil;
 
 /**
  *
@@ -507,12 +508,12 @@ public class Login extends javax.swing.JFrame {
             return false;
         }
         
-        if(!email.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(\\.[a-zA-Z]{2,}){0,1}")) {
+        if(!ValidationUtil.isEmailValid(email)) {
             lblEmailError.setText("Invalid email format!");
             return false;
         }
         
-        if(!password.matches(".{8,}")) {
+        if(!ValidationUtil.isLongEnough(password, 8)) {
             lblPasswordError.setText("Password must be atleast 8 characters");
             return false;
         }

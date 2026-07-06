@@ -8,6 +8,7 @@ import com.dhyan.nexus.dao.UserDAO;
 import com.dhyan.nexus.models.User;
 import java.awt.Color;
 import java.sql.SQLException;
+import com.dhyan.nexus.util.ValidationUtil;
 
 /**
  *
@@ -597,62 +598,57 @@ public class Register extends javax.swing.JFrame {
         lblPasswordError.setText("");
         lblUsernameError.setText("");
         
-        try {
-            if(username.length() < 2) {
-                lblUsernameError.setText("Username must be at least 2 characters.");
-                return false;
-            }
-            
-            if(userDAO.usernameExists(username)) {
-                lblUsernameError.setText("Username already taken. Please choose another.");
-                return false;
-            }
-            
-            if(email.isBlank() || password.isBlank() || username.isBlank()) {
-                lblMainError.setText("Please fill all fields!");
-                return false;
-            }
-                    
-            if(!email.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(\\.[a-zA-Z]{2,}){0,1}")) {
-                lblEmailError.setText("Invalid email format!");
-                return false;
-            }
-
-            if(userDAO.emailExists(email)) {
-                lblMainError.setText("Email already exists. Please login.");
-                return false;
-            }
-
-            if(password.length() < 8) {
-                lblPasswordError.setText("Password must be at least 8 characters.");
-                return false;
-            }
-
-            if(!password.matches(".*[A-Z].*")) {
-                lblPasswordError.setText("Password must contain at least one uppercase letter.");
-                return false;
-            }
-
-            if(!password.matches(".*[a-z].*")) {
-                lblPasswordError.setText("Password must contain at least one lowercase letter.");
-                return false;
-            }
-
-            if(!password.matches(".*\\d.*")) {
-                lblPasswordError.setText("Password must contain at least one number.");
-                return false;
-            }
-
-            if(!password.matches(".*[^a-zA-Z0-9].*")) {
-                lblPasswordError.setText("Password must contain at least one special character.");
-                return false;
-            }
-
-            return true;
-        } catch(SQLException e) {
-            System.out.println(e);
+        if(email.isBlank() || password.isBlank() || username.isBlank()) {
+            lblMainError.setText("Please fill all fields!");
             return false;
         }
+
+        if(!ValidationUtil.isLongEnough(username, 2)) {
+            lblUsernameError.setText("Username must be at least 2 characters.");
+            return false;
+        }
+
+        if(!ValidationUtil.isUsernameAvailable(username)) {
+            lblUsernameError.setText("Username already taken. Please choose another.");
+            return false;
+        }
+
+        if(!ValidationUtil.isEmailValid(email)) {
+            lblEmailError.setText("Invalid email format!");
+            return false;
+        }
+
+        if(!ValidationUtil.isEmailAvailable(email)) {
+            lblMainError.setText("Email already exists. Please login.");
+            return false;
+        }
+
+        if(ValidationUtil.isLongEnough(password, 8)) {
+            lblPasswordError.setText("Password must be at least 8 characters.");
+            return false;
+        }
+
+        if(!ValidationUtil.hasUppercase(password)) {
+            lblPasswordError.setText("Password must contain at least one uppercase letter.");
+            return false;
+        }
+
+        if(!ValidationUtil.hasLowercase(password)) {
+            lblPasswordError.setText("Password must contain at least one lowercase letter.");
+            return false;
+        }
+
+        if(!ValidationUtil.hasDigit(password)) {
+            lblPasswordError.setText("Password must contain at least one number.");
+            return false;
+        }
+
+        if(!ValidationUtil.hasSpecialCharacter(password)) {
+            lblPasswordError.setText("Password must contain at least one special character.");
+            return false;
+        }
+
+        return true;
     }
     /**
      * @param args the command line arguments

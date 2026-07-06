@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.dhyan.nexus.dao;
+
 import java.sql.SQLException;
 import com.dhyan.nexus.models.User;
 import com.dhyan.nexus.util.PasswordUtil;

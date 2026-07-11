@@ -148,19 +148,12 @@ public class Serializer {
                 + "</profilePic>\n";
     }
     private static String getUserStatusDetails(UserStatusPacket packet) {
-        if(packet.getLastSeen() == null)
-            return "\t\t<userId>"
-                    + packet.getUserId()
-                    + "</userId>\n"
-                    + "\t\t<status>"
-                    + packet.getStatus()
-                    + "</status>";
         return "\t\t<userId>"
                 + packet.getUserId()
-                + "<userId>\n"
+                + "</userId>\n"
                 + "\t\t<status>"
                 + packet.getStatus()
-                + "</status>"
+                + "</status>\n"
                 + "\t\t<lastSeen>"
                 + packet.getLastSeen()
                 + "</lastSeen>\n";

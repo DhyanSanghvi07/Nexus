@@ -23,6 +23,7 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\packets
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\packets\Packet.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\packets\user\UserInfoPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\packets\user\UserStatusPacket.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\parser\XMLParser.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\serializer\Serializer.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\Login.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\Register.java

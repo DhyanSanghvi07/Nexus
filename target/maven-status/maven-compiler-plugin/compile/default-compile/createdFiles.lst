@@ -15,6 +15,7 @@ com\dhyan\nexus\serializer\Serializer.class
 com\dhyan\nexus\packets\user\UserStatusPacket.class
 com\dhyan\nexus\ui\Register$4.class
 com\dhyan\nexus\ui\Login$2.class
+com\dhyan\nexus\parser\XMLParser.class
 com\dhyan\nexus\packets\messages\TypingPacket.class
 com\dhyan\nexus\util\ValidationUtil.class
 com\dhyan\nexus\ui\Login$6.class
@@ -29,6 +30,7 @@ com\dhyan\nexus\models\Message.class
 com\dhyan\nexus\packets\auth\LogoutPacket.class
 com\dhyan\nexus\enums\ContactStatus.class
 com\dhyan\nexus\ui\Register$3.class
+com\dhyan\nexus\parser\XMLParser$1.class
 com\dhyan\nexus\packets\contacts\AddContactAcceptPacket.class
 com\dhyan\nexus\packets\messages\MessageStatusPacket.class
 com\dhyan\nexus\dao\ContactDAO.class
@@ -40,6 +42,7 @@ com\dhyan\nexus\models\Contact$Builder.class
 com\dhyan\nexus\enums\MessageStatus.class
 com\dhyan\nexus\packets\ErrorPacket.class
 com\dhyan\nexus\packets\user\UserInfoPacket.class
+com\dhyan\nexus\parser\XMLParser$2.class
 com\dhyan\nexus\ui\Login.class
 com\dhyan\nexus\packets\auth\RegisterPacket.class
 com\dhyan\nexus\db\DBConnection.class

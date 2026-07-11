@@ -32,8 +32,8 @@ import java.util.regex.Pattern;
 public class XMLParser {
     private XMLParser() {}
     
-    private static final Map<String, String> packetRegex = new HashMap<>() {{
-        put(PacketType.LOGIN.name(), "<packet>\\s*"
+    private static final Map<PacketType, String> packetRegex = new HashMap<>() {{
+        put(PacketType.LOGIN, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -42,7 +42,7 @@ public class XMLParser {
                                                 + "<passwordHash>(.*?)</passwordHash>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.REGISTER.name(), "<packet>\\s*"
+        put(PacketType.REGISTER, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -52,14 +52,14 @@ public class XMLParser {
                                                 + "<passwordHash>(.*?)</passwordHash>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.LOGOUT.name(), "<packet>\\s*"
+        put(PacketType.LOGOUT, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.MESSAGE.name(), "<packet>\\s*"
+        put(PacketType.MESSAGE, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -69,7 +69,7 @@ public class XMLParser {
                                                 + "<body>(.*?)</body>"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.MESSAGE_STATUS.name(), "<packet>\\s*"
+        put(PacketType.MESSAGE_STATUS, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -78,7 +78,7 @@ public class XMLParser {
                                                 + "<status>(.*?)</status>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.USER_INFO.name(), "<packet>\\s*"
+        put(PacketType.USER_INFO, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -89,7 +89,7 @@ public class XMLParser {
                                                 + "<profilePic>(.*?)</profilePic>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.USER_STATUS.name(), "<packet>\\s*"
+        put(PacketType.USER_STATUS, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -99,7 +99,7 @@ public class XMLParser {
                                                 + "<lastSeen>(.*?)</lastSeen>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.TYPING.name(), "<packet>\\s*"
+        put(PacketType.TYPING, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -107,7 +107,7 @@ public class XMLParser {
                                                 + "<receiverId>(.*?)</receiverId>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.ADD_CONTACT_ACCEPT.name(), "<packet>\\s*"
+        put(PacketType.ADD_CONTACT_ACCEPT, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -115,7 +115,7 @@ public class XMLParser {
                                                 + "<userId>(.*?)</userId>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.ADD_CONTACT_REQUEST.name(), "<packet>\\s*"
+        put(PacketType.ADD_CONTACT_REQUEST, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -123,7 +123,7 @@ public class XMLParser {
                                                 + "<receiverId>(.*?)</receiverId>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
-        put(PacketType.ERROR.name(), "<packet>\\s*"
+        put(PacketType.ERROR, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
@@ -139,7 +139,7 @@ public class XMLParser {
     }
     
     private static Packet getPacket(String xml) {
-        String type = getPacketType(xml);
+        PacketType type = getPacketType(xml);
         String regex = packetRegex.get(type);
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(xml);
@@ -147,12 +147,12 @@ public class XMLParser {
         return getTypeOfPacketObject(matcher);
     }
     
-    private static String getPacketType(String xml) {
+    private static PacketType getPacketType(String xml) {
         String regex = "<type>(.*?)</type>";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(xml);
         if (matcher.find())
-            return matcher.group(1);
+            return PacketType.valueOf(matcher.group(1));
         throw new IllegalArgumentException("Invalid Packet no type attribute available!!");
     }
     

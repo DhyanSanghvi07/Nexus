@@ -4,8 +4,8 @@
  */
 package com.dhyan.nexus.ui;
 
-import com.dhyan.nexus.dao.UserDAO;
-import com.dhyan.nexus.models.User;
+import com.dhyan.nexus.server.dao.UserDAO;
+import com.dhyan.nexus.server.model.User;
 import java.awt.Color;
 import java.sql.SQLException;
 import com.dhyan.nexus.util.ValidationUtil;

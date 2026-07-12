@@ -4,7 +4,7 @@
  */
 package com.dhyan.nexus.util;
 
-import com.dhyan.nexus.dao.UserDAO;
+import com.dhyan.nexus.server.dao.UserDAO;
 import java.sql.SQLException;
 /**
  *

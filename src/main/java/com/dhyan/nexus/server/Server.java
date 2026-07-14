@@ -15,8 +15,8 @@ import java.io.IOException;
  * @author Admin
  */
 public class Server {
-    private static Map<String, ClientHandler> list = new HashMap<>();
     private static final int PORT = 2209;
+    private static final ClientRegister register = new ClientRegister();
     public static void main(String[] args) {
     	try(ServerSocket server = new ServerSocket(PORT)) {
     		System.out.println("Server started");
@@ -24,23 +24,10 @@ public class Server {
     		while(true) {
 	    		Socket client = server.accept();
 	    		System.out.println("Client Connected");
-	    		ClientHandler handler = new ClientHandler(client);
+	    		ClientHandler handler = new ClientHandler(client, register);
     		}
     	} catch(IOException e) {
             e.printStackTrace();
     	}
-    }
-
-    public static void removeMe(String userName) {
-    	list.remove(userName);
-    }
-    
-    public static void add(String userName, ClientHandler handler) {
-    	list.put(userName, handler);
-    }
-
-    public static void sendTo(int userId, String message) {
-    	ClientHandler handler = list.get(userId);
-    	handler.send(message);
     }
 }

@@ -19,12 +19,14 @@ public class ClientHandler implements Runnable {
     private BufferedReader in;
     private PrintStream out;
     private Thread t;
-    private String email;
+    private String userName;
+    private ClientRegister register;
 
-    ClientHandler(Socket client) {
+    ClientHandler(Socket client, ClientRegister register) {
         try {
             t = new Thread(this);
             this.client = client;
+            this.register = register;
             in = new BufferedReader(new InputStreamReader(client.getInputStream()));
             out = new PrintStream(client.getOutputStream());
             t.start();
@@ -37,9 +39,9 @@ public class ClientHandler implements Runnable {
     public void run() {
         try {
             // Get User Name
-            email = in.readLine();
-            System.out.println("In ClientHandler name: " + email);
-            Server.add(email, this);
+            userName = in.readLine();
+            System.out.println("In ClientHandler name: " + userName);
+            register.add(userName, this);
 
             String input = "";
                     while(!((input = in.readLine())==null ? "temp" : input).equalsIgnoreCase("exit")) {
@@ -52,7 +54,7 @@ public class ClientHandler implements Runnable {
                     }
                     // Make the client exit as well
                     out.println("youExit");
-                    Server.removeMe(email);
+                    register.removeMe(userName);
         } catch(IOException e) {
             e.printStackTrace();
         }
@@ -64,7 +66,7 @@ public class ClientHandler implements Runnable {
     	if(message[0].split(":")[1].trim().equalsIgnoreCase("messageTo")) {
     		String sendTo = message[1].split(":")[1].trim();
     		String body = message[2].split(":")[1].trim();
-    		Server.sendTo(sendTo, body);
+    		register.sendTo(sendTo, body);
     	}
     }
 

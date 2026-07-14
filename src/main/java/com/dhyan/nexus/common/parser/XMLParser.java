@@ -66,7 +66,7 @@ public class XMLParser {
                                             + "<payload>\\s*"
                                                 + "<messageId>(.*?)</messageId>\\s*"
                                                 + "<receiverUserName>(.*?)</receiverUserName>\\s*"
-                                                + "<body>(.*?)</body>"
+                                                + "<body>(.*?)</body>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
         put(PacketType.MESSAGE_STATUS, "<packet>\\s*"

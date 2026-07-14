@@ -118,9 +118,9 @@ public class Serializer {
         return "\t\t<messageId>"
                 + packet.getMessageId()
                 + "</messageId>\n"
-                + "\t\t<receiverId>"
+                + "\t\t<receiverUserName>"
                 + packet.getReceiverId()
-                + "</receiverId>\n"
+                + "</receiverUserName>\n"
                 + "\t\t<body>"
                 + packet.getBody()
                 + "</body>\n";

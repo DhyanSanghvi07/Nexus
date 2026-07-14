@@ -27,7 +27,7 @@ public class Server {
 	    		ClientHandler handler = new ClientHandler(client);
     		}
     	} catch(IOException e) {
-    		e.printStackTrace();
+            e.printStackTrace();
     	}
     }
 
@@ -39,8 +39,8 @@ public class Server {
     	list.put(userName, handler);
     }
 
-    public static void sendTo(String userName, String message) {
-    	ClientHandler handler = list.get(userName);
+    public static void sendTo(int userId, String message) {
+    	ClientHandler handler = list.get(userId);
     	handler.send(message);
     }
 }

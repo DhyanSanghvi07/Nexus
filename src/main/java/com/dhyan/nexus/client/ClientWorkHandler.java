@@ -9,24 +9,23 @@ import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.serializer.Serializer;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.time.LocalDateTime;
+import com.dhyan.nexus.util.PasswordUtil;
 
 /**
  *
  * @author Admin
  */
 public class ClientWorkHandler {
-    private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
     private ClientWorkHandler() {}
     
     public static String handleLogin(String email, String password) {
-        return Serializer.serialize(new LoginPacket(0, null, email, password));
+        String passwordHash = PasswordUtil.hash(password);
+        return Serializer.serialize(new LoginPacket(0, null, email, passwordHash));
     }
     
     public static String handleRegister(String username, String email, String password) {
-        return Serializer.serialize(new RegisterPacket(email, password, username, 0, null));
+        String passwordHash = PasswordUtil.hash(password);
+        return Serializer.serialize(new RegisterPacket(email, passwordHash, username, 0, null));
     }
     
     public static String handleLogout() {

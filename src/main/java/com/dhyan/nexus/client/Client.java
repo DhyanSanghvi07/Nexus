@@ -55,6 +55,7 @@ public class Client {
                     username = br.readLine();
                     System.out.print("Enter message: ");
                     body = br.readLine();
+                    packet = ClientWorkHandler.handleMessage(username, body);
                     break;
                     
             }

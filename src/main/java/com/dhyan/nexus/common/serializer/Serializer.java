@@ -119,7 +119,7 @@ public class Serializer {
                 + packet.getMessageId()
                 + "</messageId>\n"
                 + "\t\t<receiverUserName>"
-                + packet.getReceiverId()
+                + packet.getReceiverUserName()
                 + "</receiverUserName>\n"
                 + "\t\t<body>"
                 + packet.getBody()

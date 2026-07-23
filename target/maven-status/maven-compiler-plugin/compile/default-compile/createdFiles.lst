@@ -32,6 +32,7 @@ com\dhyan\nexus\util\ValidationUtil.class
 com\dhyan\nexus\ui\Login$6.class
 com\dhyan\nexus\common\packets\contacts\AddContactAcceptPacket.class
 com\dhyan\nexus\common\packets\user\UserStatusPacket.class
+com\dhyan\nexus\ui\OtherMessage.class
 com\dhyan\nexus\ui\Register$7.class
 com\dhyan\nexus\common\packets\auth\RegisterPacket.class
 com\dhyan\nexus\server\model\Message$Builder.class
@@ -43,6 +44,7 @@ com\dhyan\nexus\server\dao\MessageDAO.class
 com\dhyan\nexus\common\enums\PacketType.class
 com\dhyan\nexus\client\ClientWorkHandler.class
 com\dhyan\nexus\server\ClientHandler.class
+com\dhyan\nexus\ui\MyMessage.class
 com\dhyan\nexus\server\model\Message.class
 com\dhyan\nexus\server\model\User$Builder.class
 com\dhyan\nexus\ui\Register$6.class

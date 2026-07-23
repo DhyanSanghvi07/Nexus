@@ -5,6 +5,9 @@
 package com.dhyan.nexus.ui;
 
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.FlowLayout;
+import javax.swing.JPanel;
 
 /**
  *
@@ -27,6 +30,25 @@ public class MainFrame extends javax.swing.JFrame {
         addCards();
     }
     
+    private void addOtherMessage() {
+        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 5));
+        wrapper.setOpaque(false);
+
+        OtherMessage message = new OtherMessage();
+
+        wrapper.add(message);
+        ChatPanel.add(wrapper);
+    }
+    
+    private void addMyMessage() {
+        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
+        wrapper.setOpaque(false);
+
+        MyMessage message = new MyMessage();
+
+        wrapper.add(message);
+        ChatPanel.add(wrapper);
+    }
     
     private void addCards() {
         ScrollPanePanel.add(new ContactPanel("Dhyan Sanghvi", "22/07/2026 09:17"));
@@ -62,11 +84,13 @@ public class MainFrame extends javax.swing.JFrame {
         VerticalSep = new javax.swing.JSeparator();
         ChatsWindowScrollPane = new javax.swing.JScrollPane();
         ScrollPanePanel = new javax.swing.JPanel();
-        ChatPanel = new javax.swing.JPanel();
+        RightPanel = new javax.swing.JPanel();
         MessagePanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
+        ChatScrollPane = new javax.swing.JScrollPane();
+        ChatPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
@@ -219,7 +243,7 @@ public class MainFrame extends javax.swing.JFrame {
         ScrollPanePanel.setLayout(new javax.swing.BoxLayout(ScrollPanePanel, javax.swing.BoxLayout.Y_AXIS));
         ChatsWindowScrollPane.setViewportView(ScrollPanePanel);
 
-        ChatPanel.setBackground(new java.awt.Color(20, 20, 20));
+        RightPanel.setBackground(new java.awt.Color(20, 20, 20));
 
         jLabel1.setBackground(new java.awt.Color(0, 200, 83));
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
@@ -261,16 +285,25 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
-        javax.swing.GroupLayout ChatPanelLayout = new javax.swing.GroupLayout(ChatPanel);
-        ChatPanel.setLayout(ChatPanelLayout);
-        ChatPanelLayout.setHorizontalGroup(
-            ChatPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        ChatScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        ChatScrollPane.setPreferredSize(new java.awt.Dimension(672, 627));
+
+        ChatPanel.setBackground(new java.awt.Color(21, 21, 21));
+        ChatPanel.setLayout(new javax.swing.BoxLayout(ChatPanel, javax.swing.BoxLayout.LINE_AXIS));
+        ChatScrollPane.setViewportView(ChatPanel);
+
+        javax.swing.GroupLayout RightPanelLayout = new javax.swing.GroupLayout(RightPanel);
+        RightPanel.setLayout(RightPanelLayout);
+        RightPanelLayout.setHorizontalGroup(
+            RightPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(MessagePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(ChatScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
-        ChatPanelLayout.setVerticalGroup(
-            ChatPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ChatPanelLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+        RightPanelLayout.setVerticalGroup(
+            RightPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, RightPanelLayout.createSequentialGroup()
+                .addComponent(ChatScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
                 .addComponent(MessagePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -285,12 +318,12 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGap(0, 0, 0)
                 .addComponent(ChatsWindowScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(ChatPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(RightPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         MainContentLayout.setVerticalGroup(
             MainContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(VerticalSep, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(ChatPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(RightPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(MainContentLayout.createSequentialGroup()
                 .addGroup(MainContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(NavigationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -395,6 +428,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel BtnClose;
     private javax.swing.JSeparator ChatIconSep;
     private javax.swing.JPanel ChatPanel;
+    private javax.swing.JScrollPane ChatScrollPane;
     private javax.swing.JLabel ChatsIcon;
     private javax.swing.JScrollPane ChatsWindowScrollPane;
     private javax.swing.JPanel Header;
@@ -403,6 +437,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JPanel MainContent;
     private javax.swing.JPanel MessagePanel;
     private javax.swing.JPanel NavigationPanel;
+    private javax.swing.JPanel RightPanel;
     private javax.swing.JPanel ScrollPanePanel;
     private javax.swing.JLabel SettingsIcon;
     private javax.swing.JSeparator SettingsIconSep;

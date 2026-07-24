@@ -4,6 +4,8 @@
  */
 package com.dhyan.nexus.client;
 
+import com.dhyan.nexus.common.packets.Packet;
+import com.dhyan.nexus.common.parser.XMLParser;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -14,23 +16,21 @@ import java.net.Socket;
  * @author Admin
  */
 public class ClientReader implements Runnable {
-    private final Socket client;
-    ClientReader(Socket client) {
-    	this.client = client;
+    private final BufferedReader in;
+    
+    ClientReader(Socket socket) throws IOException {
+        this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
     }
 
     public void run() {
     	try{
-            BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
-            while(true) {
-                String receivedFromServer = in.readLine();
-                if(receivedFromServer != null)
-                    if(receivedFromServer.equalsIgnoreCase("youExit")) 
-                            break;
-                    System.out.println(receivedFromServer);
+            String xml;
+            while((xml = in.readLine()) != null) {
+                Packet packet = XMLParser.parse(xml);
+                ClientPacketHandler.handle(packet);
             }
     	} catch(IOException e) {
-            System.out.println("Server told to close!");
+            System.out.println("Client Disconnected!!");
     	}
     }
 }

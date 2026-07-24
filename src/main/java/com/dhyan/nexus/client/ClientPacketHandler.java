@@ -8,8 +8,10 @@ import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.ErrorPacket;
 import com.dhyan.nexus.common.packets.Packet;
 import com.dhyan.nexus.common.packets.auth.LoginPacket;
+import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
 import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
+import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
@@ -28,14 +30,11 @@ public class ClientPacketHandler {
     
     public static void handle(Packet packet) {
         switch(packet.getType()) {
-            case PacketType.LOGIN:
-                handleLogin((LoginPacket) packet);
+            case PacketType.LOGIN_RESPONSE:
+                handleLoginResponse((LoginResponsePacket) packet);
                 break;
-            case PacketType.REGISTER:
-                handleRegister((RegisterPacket) packet);
-                break;
-            case PacketType.LOGOUT:
-                handleLogout((LogoutPacket) packet);
+            case PacketType.REGISTER_RESPONSE:
+                handleRegisterResponse((RegisterResponsePacket) packet);
                 break;
             case PacketType.MESSAGE:
                 handleMessage((MessagePacket) packet);
@@ -64,9 +63,8 @@ public class ClientPacketHandler {
         }
     }
     
-    public static void handleLogin(LoginPacket packet) {}
-    public static void handleRegister(RegisterPacket packet) {}
-    public static void handleLogout(LogoutPacket packet) {}
+    public static void handleLoginResponse(LoginResponsePacket packet) {}
+    public static void handleRegisterResponse(RegisterResponsePacket packet) {}
     public static void handleMessage(MessagePacket packet) {}
     public static void handleMessageStatus(MessageStatusPacket packet) {}
     public static void handleUserInfo(UserInfoPacket packet) {}

@@ -8,8 +8,10 @@ import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.ErrorPacket;
 import com.dhyan.nexus.common.packets.Packet;
 import com.dhyan.nexus.common.packets.auth.LoginPacket;
+import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
 import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
+import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
@@ -65,8 +67,12 @@ public class Serializer {
         switch (packet.getType()) {
             case PacketType.LOGIN:
                 return getLoginDetails((LoginPacket) packet);
+            case PacketType.LOGIN_RESPONSE:
+                return getLoginResponseDetails((LoginResponsePacket) packet);
             case PacketType.REGISTER:
                 return getRegisterDetails((RegisterPacket) packet);
+            case PacketType.REGISTER_RESPONSE:
+                return getRegisterResponseDetails((RegisterResponsePacket) packet);
             case PacketType.LOGOUT:
                 return getLogoutDetails((LogoutPacket) packet);
             case PacketType.MESSAGE:
@@ -99,6 +105,10 @@ public class Serializer {
                 + "</passwordHash>";
     }
     
+    private static String getLoginResponseDetails(LoginResponsePacket packet) {
+        return getUserInfoDetails(packet.getUserInfo());
+    }
+    
     private static String getRegisterDetails(RegisterPacket packet) {
         return "<username>"
                 + packet.getUsername()
@@ -109,6 +119,10 @@ public class Serializer {
                 + "<passwordHash>"
                 + packet.getPasswordHash()
                 + "</passwordHash>";
+    }
+    
+    private static String getRegisterResponseDetails(RegisterResponsePacket packet) {
+        return getUserInfoDetails(packet.getUserInfo());
     }
     
     private static String getLogoutDetails(LogoutPacket packet) {

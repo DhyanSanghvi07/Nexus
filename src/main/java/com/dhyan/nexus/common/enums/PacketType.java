@@ -20,4 +20,6 @@ public enum PacketType {
     ADD_CONTACT_REQUEST,
     ADD_CONTACT_ACCEPT,
     ERROR,
+    LOGIN_RESPONSE,
+    REGISTER_RESPONSE,
 }

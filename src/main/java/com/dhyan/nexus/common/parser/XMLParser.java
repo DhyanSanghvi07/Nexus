@@ -10,8 +10,10 @@ import com.dhyan.nexus.common.enums.UserStatus;
 import com.dhyan.nexus.common.packets.ErrorPacket;
 import com.dhyan.nexus.common.packets.Packet;
 import com.dhyan.nexus.common.packets.auth.LoginPacket;
+import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
 import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
+import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
@@ -42,6 +44,17 @@ public class XMLParser {
                                                 + "<passwordHash>(.*?)</passwordHash>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
+        put(PacketType.LOGIN_RESPONSE, "<packet>\\s*"
+                                            + "<type>(.*?)</type>\\s*"
+                                            + "<packetId>(.*?)</packetId>\\s*"
+                                            + "<timestamp>(.*?)</timestamp>\\s*"
+                                            + "<payload>\\s*"
+                                                + "<userId>(.*?)</userId>\\s*"
+                                                + "<username>(.*?)</username>\\s*"
+                                                + "<bio>(.*?)</bio>\\s*"
+                                                + "<profilePic>(.*?)</profilePic>\\s*"
+                                            + "</payload>\\s*"
+                                    + "</packet>");
         put(PacketType.REGISTER, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
@@ -50,6 +63,17 @@ public class XMLParser {
                                                 + "<username>(.*?)</username>\\s*"
                                                 + "<email>(.*?)</email>\\s*"
                                                 + "<passwordHash>(.*?)</passwordHash>\\s*"
+                                            + "</payload>\\s*"
+                                    + "</packet>");
+        put(PacketType.REGISTER_RESPONSE, "<packet>\\s*"
+                                            + "<type>(.*?)</type>\\s*"
+                                            + "<packetId>(.*?)</packetId>\\s*"
+                                            + "<timestamp>(.*?)</timestamp>\\s*"
+                                            + "<payload>\\s*"
+                                                + "<userId>(.*?)</userId>\\s*"
+                                                + "<username>(.*?)</username>\\s*"
+                                                + "<bio>(.*?)</bio>\\s*"
+                                                + "<profilePic>(.*?)</profilePic>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
         put(PacketType.LOGOUT, "<packet>\\s*"
@@ -166,8 +190,12 @@ public class XMLParser {
         switch(PacketType.valueOf(type)) {
             case PacketType.LOGIN:
                 return new LoginPacket(packetId, timestamp, matcher.group(4), matcher.group(5));
+            case PacketType.LOGIN_RESPONSE:
+                return new LoginResponsePacket(packetId, timestamp, new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp));
             case PacketType.REGISTER:
                 return new RegisterPacket(matcher.group(5), matcher.group(6), matcher.group(4), packetId, timestamp);
+            case PacketType.REGISTER_RESPONSE:
+                return new RegisterResponsePacket(packetId, timestamp, new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp));
             case PacketType.LOGOUT:
                 return new LogoutPacket(packetId, timestamp);
             case PacketType.MESSAGE:

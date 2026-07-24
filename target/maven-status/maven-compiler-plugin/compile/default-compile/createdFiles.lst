@@ -24,6 +24,7 @@ com\dhyan\nexus\ui\MainFrame$4.class
 com\dhyan\nexus\Nexus.class
 com\dhyan\nexus\common\packets\messages\TypingPacket.class
 com\dhyan\nexus\ui\Register$4.class
+com\dhyan\nexus\client\ClientWriter.class
 com\dhyan\nexus\common\parser\XMLParser.class
 com\dhyan\nexus\server\Server.class
 com\dhyan\nexus\ui\Login$2.class
@@ -51,7 +52,6 @@ com\dhyan\nexus\ui\Register$6.class
 com\dhyan\nexus\server\db\DBConnection.class
 com\dhyan\nexus\client\ClientReader.class
 com\dhyan\nexus\common\packets\auth\LoginPacket.class
-com\dhyan\nexus\client\ClientWritter.class
 com\dhyan\nexus\common\enums\UserStatus.class
 com\dhyan\nexus\ui\MainFrame$1.class
 com\dhyan\nexus\common\packets\ErrorPacket.class
@@ -59,7 +59,6 @@ com\dhyan\nexus\common\parser\XMLParser$2.class
 com\dhyan\nexus\common\packets\messages\MessageStatusPacket.class
 com\dhyan\nexus\ui\Login.class
 com\dhyan\nexus\common\packets\messages\MessagePacket.class
-com\dhyan\nexus\ui\customui\JRoundedPanel.class
 com\dhyan\nexus\ui\Login$7.class
 com\dhyan\nexus\server\model\User.class
 com\dhyan\nexus\ui\MainFrame$2.class

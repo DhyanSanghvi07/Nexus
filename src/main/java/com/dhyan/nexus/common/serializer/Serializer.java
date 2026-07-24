@@ -26,7 +26,7 @@ import java.time.LocalDateTime;
 public class Serializer {
     public static <E extends Packet> String serialize(E packet) {
         StringBuilder xml = new StringBuilder("");
-        xml.append("<packet>\n");
+        xml.append("<packet>");
         
         String header = getHeader(packet.getType(), packet.getPacketId(), packet.getTimestamp());
         xml.append(header);
@@ -41,23 +41,23 @@ public class Serializer {
     
     // --- HELPERS ---
     private static String getHeader(PacketType type, int packetId, LocalDateTime timestamp) {
-        return "\t<type>"
+        return "<type>"
                 + type
-                + "</type>\n"
-                + "\t<packetId>"
+                + "</type>"
+                + "<packetId>"
                 + packetId
-                + "</packetId>\n"
-                + "\t<timestamp>"
+                + "</packetId>"
+                + "<timestamp>"
                 + timestamp
-                + "</timestamp>\n";
+                + "</timestamp>";
     }
     
     private static <E extends Packet> String getPayload(E packet) {
         StringBuilder payload = new StringBuilder();
-        payload.append("\t<payload>\n");
+        payload.append("<payload>");
         String packetContents = getPacketContents(packet);
         payload.append(packetContents);
-        payload.append("\t</payload>\n");
+        payload.append("</payload>");
         return payload.toString();
     }
     
@@ -91,94 +91,94 @@ public class Serializer {
     }
     
     private static String getLoginDetails(LoginPacket packet) {
-        return "\t\t<email>"
+        return "<email>"
                 + packet.getEmail()
-                + "</email>\n"
-                + "\t\t<passwordHash>"
+                + "</email>"
+                + "<passwordHash>"
                 + packet.getPasswordHash()
-                + "</passwordHash>\n";
+                + "</passwordHash>";
     }
     
     private static String getRegisterDetails(RegisterPacket packet) {
-        return "\t\t<username>"
+        return "<username>"
                 + packet.getUsername()
-                + "</username>\n"
-                + "\t\t<email>"
+                + "</username>"
+                + "<email>"
                 + packet.getEmail()
-                + "</email>\n"
-                + "\t\t<passwordHash>"
+                + "</email>"
+                + "<passwordHash>"
                 + packet.getPasswordHash()
-                + "</passwordHash>\n";
+                + "</passwordHash>";
     }
     
     private static String getLogoutDetails(LogoutPacket packet) {
         return "";
     }
     private static String getMessageDetails(MessagePacket packet) {
-        return "\t\t<messageId>"
+        return "<messageId>"
                 + packet.getMessageId()
-                + "</messageId>\n"
-                + "\t\t<receiverUserName>"
+                + "</messageId>"
+                + "<receiverUserName>"
                 + packet.getReceiverUserName()
-                + "</receiverUserName>\n"
-                + "\t\t<body>"
+                + "</receiverUserName>"
+                + "<body>"
                 + packet.getBody()
-                + "</body>\n";
+                + "</body>";
     }
     private static String getMessageStatusDetails(MessageStatusPacket packet) {
-        return "\t\t<messageId>"
+        return "<messageId>"
                 + packet.getMessageId()
-                + "</messageId>\n"
-                + "\t\t<status>"
+                + "</messageId>"
+                + "<status>"
                 + packet.getStatus()
-                + "</status>\n";
+                + "</status>";
     }
     private static String getUserInfoDetails(UserInfoPacket packet) {
-        return "\t\t<userId>"
+        return "<userId>"
                 + packet.getUserId()
-                + "</userId>\n"
-                + "\t\t<username>"
+                + "</userId>"
+                + "<username>"
                 + packet.getUsername()
-                + "</username>\n"
-                + "\t\t<bio>"
+                + "</username>"
+                + "<bio>"
                 + packet.getBio()
-                + "</bio>\n"
-                + "\t\t<profilePic>"
+                + "</bio>"
+                + "<profilePic>"
                 + packet.getProfilePic()
-                + "</profilePic>\n";
+                + "</profilePic>";
     }
     private static String getUserStatusDetails(UserStatusPacket packet) {
-        return "\t\t<userId>"
+        return "<userId>"
                 + packet.getUserId()
-                + "</userId>\n"
-                + "\t\t<status>"
+                + "</userId>"
+                + "<status>"
                 + packet.getStatus()
-                + "</status>\n"
-                + "\t\t<lastSeen>"
+                + "</status>"
+                + "<lastSeen>"
                 + packet.getLastSeen()
-                + "</lastSeen>\n";
+                + "</lastSeen>";
     }
     private static String getTypingDetails(TypingPacket packet) {
-        return "\t\t<receiverId>"
+        return "<receiverId>"
                 + packet.getReceiverId()
-                + "</receiverId>\n";
+                + "</receiverId>";
     }
     private static String getAddContactAcceptDetails(AddContactAcceptPacket packet) {
-        return "\t\t<userId>"
+        return "<userId>"
                 + packet.getUserId()
-                + "</userId>\n";
+                + "</userId>";
     }
     private static String getAddContactRequestDetails(AddContactRequestPacket packet) {
-        return "\t\t<receiverId>"
+        return "<receiverId>"
                 + packet.getReceiverId()
-                + "</receiverId>\n";
+                + "</receiverId>";
     }
     private static String getErrorDetails(ErrorPacket packet) {
-        return "\t\t<code>"
+        return "<code>"
                 + packet.getCode()
-                + "</code>\n"
-                + "\t\t<message>"
+                + "</code>"
+                + "<message>"
                 + packet.getMessage()
-                + "</message>\n";
+                + "</message>";
     }
 }

@@ -1,7 +1,7 @@
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\Client.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientReader.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientWorkHandler.java
-D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientWritter.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientWriter.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\ContactStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\MessageStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\PacketType.java
@@ -33,7 +33,6 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\model\User.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\Server.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\ContactPanel.java
-D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\customui\JRoundedPanel.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\Login.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\MainFrame.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\MyMessage.java

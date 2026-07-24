@@ -59,6 +59,7 @@ com\dhyan\nexus\common\parser\XMLParser$2.class
 com\dhyan\nexus\common\packets\messages\MessageStatusPacket.class
 com\dhyan\nexus\ui\Login.class
 com\dhyan\nexus\common\packets\messages\MessagePacket.class
+com\dhyan\nexus\ui\customui\JRoundedPanel.class
 com\dhyan\nexus\ui\Login$7.class
 com\dhyan\nexus\server\model\User.class
 com\dhyan\nexus\ui\MainFrame$2.class

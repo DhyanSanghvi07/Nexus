@@ -7,10 +7,7 @@ package com.dhyan.nexus.client;
 import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.ErrorPacket;
 import com.dhyan.nexus.common.packets.Packet;
-import com.dhyan.nexus.common.packets.auth.LoginPacket;
 import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
-import com.dhyan.nexus.common.packets.auth.LogoutPacket;
-import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
@@ -63,14 +60,14 @@ public class ClientPacketHandler {
         }
     }
     
-    public static void handleLoginResponse(LoginResponsePacket packet) {}
-    public static void handleRegisterResponse(RegisterResponsePacket packet) {}
-    public static void handleMessage(MessagePacket packet) {}
-    public static void handleMessageStatus(MessageStatusPacket packet) {}
-    public static void handleUserInfo(UserInfoPacket packet) {}
-    public static void handleUserStatus(UserStatusPacket packet) {}
-    public static void handleAddContactRequest(AddContactRequestPacket packet) {}
-    public static void handleAddContactAccept(AddContactAcceptPacket packet) {}
-    public static void handleError(ErrorPacket packet) {}
-    public static void handleTyping(TypingPacket packet) {}
+    private static void handleLoginResponse(LoginResponsePacket packet) {}
+    private static void handleRegisterResponse(RegisterResponsePacket packet) {}
+    private static void handleMessage(MessagePacket packet) {}
+    private static void handleMessageStatus(MessageStatusPacket packet) {}
+    private static void handleUserInfo(UserInfoPacket packet) {}
+    private static void handleUserStatus(UserStatusPacket packet) {}
+    private static void handleAddContactRequest(AddContactRequestPacket packet) {}
+    private static void handleAddContactAccept(AddContactAcceptPacket packet) {}
+    private static void handleError(ErrorPacket packet) {}
+    private static void handleTyping(TypingPacket packet) {}
 }

@@ -4,6 +4,7 @@
  */
 package com.dhyan.nexus.server;
 
+import com.dhyan.nexus.common.packets.Packet;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -11,21 +12,29 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * @author Admin
  */
-public class ClientRegister {
+public class ClientRegistry {
     private final Map<String, ClientHandler> activeUsers = new ConcurrentHashMap<>();
     
-    public void removeMe(String userName) {
+    public void remove(String userName) {
     	activeUsers.remove(userName);
     }
     
     public void add(String userName, ClientHandler handler) {
-    	activeUsers.put(userName, handler);
+        activeUsers.put(userName, handler);
     }
 
-    public void sendTo(String userName, String message) {
+    public void sendTo(String userName, Packet packet) {
     	ClientHandler handler = activeUsers.get(userName);
     	if (handler != null) {
-            handler.send(message);
+            handler.send(packet);
         }
+    }
+    
+    public ClientHandler get(String userName) {
+        return activeUsers.get(userName);
+    }
+    
+    public boolean isOnline(String userName) {
+        return activeUsers.containsKey(userName);
     }
 }

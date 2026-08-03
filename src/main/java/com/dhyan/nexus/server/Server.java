@@ -6,8 +6,6 @@ package com.dhyan.nexus.server;
 
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.HashMap;
-import java.util.Map;
 import java.io.IOException;
 
 /**
@@ -16,7 +14,7 @@ import java.io.IOException;
  */
 public class Server {
     private static final int PORT = 2209;
-    private static final ClientRegister register = new ClientRegister();
+    private static final ClientRegistry registry = new ClientRegistry();
     public static void main(String[] args) {
     	try(ServerSocket server = new ServerSocket(PORT)) {
     		System.out.println("Server started");
@@ -24,7 +22,7 @@ public class Server {
     		while(true) {
 	    		Socket client = server.accept();
 	    		System.out.println("Client Connected");
-	    		ClientHandler handler = new ClientHandler(client, register);
+	    		ClientHandler handler = new ClientHandler(client, registry);
     		}
     	} catch(IOException e) {
             e.printStackTrace();

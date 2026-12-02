@@ -1,14 +1,16 @@
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\Client.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientPacketHandler.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientReader.java
-D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientWorkHandler.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientWriter.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\ContactStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\MessageStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\PacketType.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\UserStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\LoginPacket.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\LoginResponsePacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\LogoutPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\RegisterPacket.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\RegisterResponsePacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\AddContactAcceptPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\AddContactRequestPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\ErrorPacket.java
@@ -22,7 +24,7 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\serializer\Serializer.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\Nexus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\ClientHandler.java
-D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\ClientRegister.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\ClientRegistry.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\ContactDAO.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\DAO.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\MessageDAO.java
@@ -32,6 +34,7 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\model\Message.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\model\User.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\Server.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\ServerPacketHandler.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\ContactPanel.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\Login.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\ui\MainFrame.java

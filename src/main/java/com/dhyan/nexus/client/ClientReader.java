@@ -17,9 +17,11 @@ import java.net.Socket;
  */
 public class ClientReader implements Runnable {
     private final BufferedReader in;
+    private final Client client;
     
-    ClientReader(Socket socket) throws IOException {
+    ClientReader(Socket socket, Client client) throws IOException {
         this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        this.client = client;
     }
 
     public void run() {
@@ -27,7 +29,7 @@ public class ClientReader implements Runnable {
             String xml;
             while((xml = in.readLine()) != null) {
                 Packet packet = XMLParser.parse(xml);
-                ClientPacketHandler.handle(packet);
+                ClientPacketHandler.handle(packet, client);
             }
     	} catch(IOException e) {
             System.out.println("Client Disconnected!!");

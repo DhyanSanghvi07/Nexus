@@ -18,15 +18,16 @@ import java.time.LocalDateTime;
  * @author Admin
  */
 public class UserDAO extends DAO{
-    public User login(String email, String password) throws SQLException {
+    public User login(String email, String passwordHash) throws SQLException {
         String sql = "SELECT * FROM users where email = ?;";
-        
+        System.out.println("password: " + passwordHash);
         try(PreparedStatement ps = conn().prepareStatement(sql)) {
             ps.setString(1, email);
             try(ResultSet rs = ps.executeQuery()) {
                 if(rs.next()) {
                     String securedHash = rs.getString("passwordHash");
-                    if(PasswordUtil.matches(password, securedHash)) {
+                    System.out.println("securedHash: " + securedHash);
+                    if(PasswordUtil.matches(passwordHash, securedHash)) {
                         return mapUser(rs);
                     }
                 }

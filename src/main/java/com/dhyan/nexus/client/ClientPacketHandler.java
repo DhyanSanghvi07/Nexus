@@ -16,6 +16,8 @@ import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
 import com.dhyan.nexus.common.packets.user.UserInfoPacket;
 import com.dhyan.nexus.common.packets.user.UserStatusPacket;
+import com.dhyan.nexus.ui.Login;
+import com.dhyan.nexus.ui.MainFrame;
 
 /**
  *
@@ -25,49 +27,55 @@ public class ClientPacketHandler {
     
     private ClientPacketHandler() {}
     
-    public static void handle(Packet packet) {
+    public static void handle(Packet packet, Client client) {
         switch(packet.getType()) {
             case PacketType.LOGIN_RESPONSE:
-                handleLoginResponse((LoginResponsePacket) packet);
+                handleLoginResponse((LoginResponsePacket) packet, client);
                 break;
             case PacketType.REGISTER_RESPONSE:
-                handleRegisterResponse((RegisterResponsePacket) packet);
+                handleRegisterResponse((RegisterResponsePacket) packet, client);
                 break;
             case PacketType.MESSAGE:
-                handleMessage((MessagePacket) packet);
+                handleMessage((MessagePacket) packet, client);
                 break;
             case PacketType.MESSAGE_STATUS:
-                handleMessageStatus((MessageStatusPacket) packet);
+                handleMessageStatus((MessageStatusPacket) packet, client);
                 break;    
             case PacketType.USER_INFO:
-                handleUserInfo((UserInfoPacket) packet);
+                handleUserInfo((UserInfoPacket) packet, client);
                 break;    
             case PacketType.USER_STATUS:
-                handleUserStatus((UserStatusPacket) packet);
+                handleUserStatus((UserStatusPacket) packet, client);
                 break;    
             case PacketType.ADD_CONTACT_REQUEST:
-                handleAddContactRequest((AddContactRequestPacket) packet);
+                handleAddContactRequest((AddContactRequestPacket) packet, client);
                 break;    
             case PacketType.ADD_CONTACT_ACCEPT:
-                handleAddContactAccept((AddContactAcceptPacket) packet);
+                handleAddContactAccept((AddContactAcceptPacket) packet, client);
                 break;
             case PacketType.ERROR:
-                handleError((ErrorPacket) packet);
+                handleError((ErrorPacket) packet, client);
                 break;
             case PacketType.TYPING:
-                handleTyping((TypingPacket) packet);
+                handleTyping((TypingPacket) packet, client);
                 break;
         }
     }
     
-    private static void handleLoginResponse(LoginResponsePacket packet) {}
-    private static void handleRegisterResponse(RegisterResponsePacket packet) {}
-    private static void handleMessage(MessagePacket packet) {}
-    private static void handleMessageStatus(MessageStatusPacket packet) {}
-    private static void handleUserInfo(UserInfoPacket packet) {}
-    private static void handleUserStatus(UserStatusPacket packet) {}
-    private static void handleAddContactRequest(AddContactRequestPacket packet) {}
-    private static void handleAddContactAccept(AddContactAcceptPacket packet) {}
-    private static void handleError(ErrorPacket packet) {}
-    private static void handleTyping(TypingPacket packet) {}
+    private static void handleLoginResponse(LoginResponsePacket packet, Client client) {
+        client.loginSuccessful(packet.getUserInfo());
+    }
+    private static void handleRegisterResponse(RegisterResponsePacket packet, Client client) {}
+    private static void handleMessage(MessagePacket packet, Client client) {}
+    private static void handleMessageStatus(MessageStatusPacket packet, Client client) {}
+    private static void handleUserInfo(UserInfoPacket packet, Client client) {}
+    private static void handleUserStatus(UserStatusPacket packet, Client client) {}
+    private static void handleAddContactRequest(AddContactRequestPacket packet, Client client) {}
+    private static void handleAddContactAccept(AddContactAcceptPacket packet, Client client) {}
+    private static void handleError(ErrorPacket packet, Client client) {
+        if(packet.getCode() == 401) {
+            client.displayLoginError("Invalid Credentials, Try Again!");
+        }
+    }
+    private static void handleTyping(TypingPacket packet, Client client) {}
 }

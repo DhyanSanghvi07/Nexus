@@ -5,6 +5,9 @@
 package com.dhyan.nexus.client;
 
 import com.dhyan.nexus.common.packets.Packet;
+import com.dhyan.nexus.common.packets.user.UserInfoPacket;
+import com.dhyan.nexus.ui.Login;
+import com.dhyan.nexus.ui.MainFrame;
 import java.io.IOException;
 import java.net.Socket;
 
@@ -19,11 +22,13 @@ public class Client {
     private ClientReader reader;
     private ClientWriter writer;
     private Thread tReader;
+    private Login loginFrame;
+    private MainFrame mainFrame;
             
     public void connect() {
         try {
             socket = new Socket(HOST, PORT_NO);
-            reader = new ClientReader(socket);
+            reader = new ClientReader(socket, this);
             tReader = new Thread(reader);
             tReader.start();
             writer = new ClientWriter(socket);
@@ -48,4 +53,19 @@ public class Client {
     }
 
     public boolean isConnected() { return socket!=null && !this.socket.isClosed();}
+    
+    public void setLoginFrame(Login loginFrame) { this.loginFrame = loginFrame; }
+    public Login getLoginFrame() { return loginFrame; }
+    public void setMainFrame(MainFrame mainFrame) { this.mainFrame = mainFrame; }
+    public MainFrame getMainFrame() { return mainFrame; }
+    
+    public void loginSuccessful(UserInfoPacket user) {
+        loginFrame.dispose();
+        mainFrame = new MainFrame(this);
+        mainFrame.setVisible(true);
+    }
+    
+    public void displayLoginError(String message) {
+        loginFrame.showErrorMessage(message);
+    }
 }

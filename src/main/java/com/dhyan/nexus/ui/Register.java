@@ -570,7 +570,7 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_toLoginMouseExited
 
     private void toLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_toLoginMouseClicked
-        new Login().setVisible(true);
+//        new Login().setVisible(true);
         dispose();
     }//GEN-LAST:event_toLoginMouseClicked
 

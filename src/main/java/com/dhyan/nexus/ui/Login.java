@@ -4,11 +4,12 @@
  */
 package com.dhyan.nexus.ui;
 
-import com.dhyan.nexus.server.dao.UserDAO;
-import com.dhyan.nexus.server.model.User;
+import com.dhyan.nexus.client.Client;
+import com.dhyan.nexus.common.packets.auth.LoginPacket;
+import com.dhyan.nexus.util.PasswordUtil;
 import java.awt.Color;
-import java.sql.SQLException;
 import com.dhyan.nexus.util.ValidationUtil;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -20,11 +21,13 @@ public class Login extends javax.swing.JFrame {
     private static final Color PRIMARY = new Color(0, 200, 83);
     private static final Color SOFT_GREY = new Color(80, 80, 80);
     private int mouseX, mouseY;
-    private UserDAO userDAO = new UserDAO();
+    private final Client client;
     /**
      * Creates new form Login
+     * @param client
      */
-    public Login() {
+    public Login(Client client) {
+        this.client = client;
         initComponents();
         setLocationRelativeTo(null);
     }
@@ -231,7 +234,7 @@ public class Login extends javax.swing.JFrame {
 
         txtPassword.setBackground(new java.awt.Color(0, 0, 0));
         txtPassword.setForeground(new java.awt.Color(255, 255, 255));
-        txtPassword.setText("jPasswordField1");
+        txtPassword.setText("********");
         txtPassword.setBorder(null);
         txtPassword.setCaretColor(new java.awt.Color(0, 200, 83));
         txtPassword.setSelectedTextColor(new java.awt.Color(0, 200, 83));
@@ -453,18 +456,26 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_toRegisterMouseExited
 
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
+        if(txtEmail.getText().equals("Enter email"))
+            txtEmail.setText("");
         SepUsername.setForeground(PRIMARY);
     }//GEN-LAST:event_txtEmailFocusGained
 
     private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
+        if(txtEmail.getText().isBlank())
+            txtEmail.setText("Enter email");
         SepUsername.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtEmailFocusLost
 
     private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
+        if(txtPassword.getPassword().equals("********"))
+            txtPassword.setText("");
         SepPassword.setForeground(PRIMARY);
     }//GEN-LAST:event_txtPasswordFocusGained
 
     private void txtPasswordFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusLost
+        if(txtPassword.getPassword().equals(""))
+            txtPassword.setText("********");
         SepPassword.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtPasswordFocusLost
 
@@ -485,17 +496,8 @@ public class Login extends javax.swing.JFrame {
     private void BtnSubmitMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BtnSubmitMouseClicked
         String email = txtEmail.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
-        
         if(isValid(email, password)) {
-            try{
-                User user = userDAO.login(email, password);
-                if(user != null)
-                    System.out.println("Success");
-                else 
-                    lblMainError.setText("Invalid Credentials!");
-            } catch(SQLException e) {
-                System.out.println(e);
-            }
+            client.sendPacket(new LoginPacket(0, LocalDateTime.now(), email, PasswordUtil.hash(password)));
         }
     }//GEN-LAST:event_BtnSubmitMouseClicked
 
@@ -506,6 +508,11 @@ public class Login extends javax.swing.JFrame {
         
         if(email.isBlank() || password.isBlank()) {
             lblMainError.setText("Please fill all fields!");
+            return false;
+        }
+        
+        if(email.equals("Enter email")) {
+            lblEmailError.setText("Email required!!");
             return false;
         }
         
@@ -521,29 +528,9 @@ public class Login extends javax.swing.JFrame {
             
         return true;
     }
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Windows".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+    
+    public void showErrorMessage(String message) {
+        lblMainError.setText(message);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

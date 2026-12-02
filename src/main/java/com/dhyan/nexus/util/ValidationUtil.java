@@ -24,7 +24,7 @@ public class ValidationUtil {
     }
     
     public static boolean isLongEnough(String username, int length) {
-        return username.length() > length;
+        return username.length() >= length;
     }
     
     public static boolean isEmailValid(String email) {

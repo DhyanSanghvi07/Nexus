@@ -30,6 +30,6 @@ public class PasswordUtil {
     }
     
     public static boolean matches(String plainText, String secureHash) {
-        return hash(plainText).equals(secureHash);
+        return plainText.equals(secureHash);
     }
 }

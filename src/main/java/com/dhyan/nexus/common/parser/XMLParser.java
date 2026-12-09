@@ -50,6 +50,7 @@ public class XMLParser {
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
                                                 + "<userId>(.*?)</userId>\\s*"
+                                                + "<email>(.*?)</email>\\s*"
                                                 + "<username>(.*?)</username>\\s*"
                                                 + "<bio>(.*?)</bio>\\s*"
                                                 + "<profilePic>(.*?)</profilePic>\\s*"
@@ -71,6 +72,7 @@ public class XMLParser {
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
                                                 + "<userId>(.*?)</userId>\\s*"
+                                                + "<email>(.*?)</email>\\s*"
                                                 + "<username>(.*?)</username>\\s*"
                                                 + "<bio>(.*?)</bio>\\s*"
                                                 + "<profilePic>(.*?)</profilePic>\\s*"
@@ -108,6 +110,7 @@ public class XMLParser {
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
                                                 + "<userId>(.*?)</userId>\\s*"
+                                                + "<email>(.*?)</email>\\s*"
                                                 + "<username>(.*?)</username>\\s*"
                                                 + "<bio>(.*?)</bio>\\s*"
                                                 + "<profilePic>(.*?)</profilePic>\\s*"
@@ -165,24 +168,27 @@ public class XMLParser {
     private static Packet getPacket(String xml) {
         PacketType type = getPacketType(xml);
         String regex = packetRegex.get(type);
-        Pattern pattern = Pattern.compile(regex);
+        Pattern pattern = Pattern.compile(regex, Pattern.DOTALL);
         Matcher matcher = pattern.matcher(xml);
         
-        return getTypeOfPacketObject(matcher);
+        return getTypeOfPacketObject(matcher, xml);
     }
     
     private static PacketType getPacketType(String xml) {
         String regex = "<type>(.*?)</type>";
-        Pattern pattern = Pattern.compile(regex);
+        Pattern pattern = Pattern.compile(regex, Pattern.DOTALL);
         Matcher matcher = pattern.matcher(xml);
         if (matcher.find())
             return PacketType.valueOf(matcher.group(1));
         throw new IllegalArgumentException("Invalid Packet no type attribute available!!");
     }
     
-    private static Packet getTypeOfPacketObject(Matcher matcher) {
+    private static Packet getTypeOfPacketObject(Matcher matcher, String xml) {
         if (!matcher.find()) {
-            throw new IllegalArgumentException("Invalid XML");
+            throw new IllegalArgumentException(
+                "Invalid XML for packet type: " + getPacketType(xml)
+                + "\nReceived XML: " + xml
+            );
         }
         String type = matcher.group(1);
         int packetId = Integer.parseInt(matcher.group(2));
@@ -191,11 +197,11 @@ public class XMLParser {
             case PacketType.LOGIN:
                 return new LoginPacket(packetId, timestamp, matcher.group(4), matcher.group(5));
             case PacketType.LOGIN_RESPONSE:
-                return new LoginResponsePacket(packetId, timestamp, new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp));
+                return new LoginResponsePacket(packetId, timestamp, new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), matcher.group(8).getBytes(), packetId, timestamp));
             case PacketType.REGISTER:
                 return new RegisterPacket(matcher.group(5), matcher.group(6), matcher.group(4), packetId, timestamp);
             case PacketType.REGISTER_RESPONSE:
-                return new RegisterResponsePacket(packetId, timestamp, new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp));
+                return new RegisterResponsePacket(packetId, timestamp, new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), matcher.group(8).getBytes(), packetId, timestamp));
             case PacketType.LOGOUT:
                 return new LogoutPacket(packetId, timestamp);
             case PacketType.MESSAGE:
@@ -203,7 +209,7 @@ public class XMLParser {
             case PacketType.MESSAGE_STATUS:
                 return new MessageStatusPacket(Integer.parseInt(matcher.group(4)), MessageStatus.valueOf(matcher.group(5)), packetId, timestamp);
             case PacketType.USER_INFO:
-                return new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp);
+                return new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), matcher.group(8).getBytes(), packetId, timestamp);
             case PacketType.USER_STATUS:
                 if ("null".equals(matcher.group(6)))
                     return new UserStatusPacket(Integer.parseInt(matcher.group(4)), UserStatus.valueOf(matcher.group(5)), null, packetId, timestamp);

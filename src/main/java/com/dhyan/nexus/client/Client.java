@@ -10,6 +10,8 @@ import com.dhyan.nexus.ui.Login;
 import com.dhyan.nexus.ui.MainFrame;
 import java.io.IOException;
 import java.net.Socket;
+import com.dhyan.nexus.client.model.User;
+import com.dhyan.nexus.ui.Register;
 
 /**
  *
@@ -23,7 +25,9 @@ public class Client {
     private ClientWriter writer;
     private Thread tReader;
     private Login loginFrame;
+    private Register registerFrame;
     private MainFrame mainFrame;
+    private User user;
             
     public void connect() {
         try {
@@ -54,18 +58,33 @@ public class Client {
 
     public boolean isConnected() { return socket!=null && !this.socket.isClosed();}
     
+    
+    public void setRegisterFrame(Register registerFrame) { this.registerFrame = registerFrame; }
+    public Register getRegisterFrame() { return registerFrame; }
     public void setLoginFrame(Login loginFrame) { this.loginFrame = loginFrame; }
     public Login getLoginFrame() { return loginFrame; }
     public void setMainFrame(MainFrame mainFrame) { this.mainFrame = mainFrame; }
     public MainFrame getMainFrame() { return mainFrame; }
     
-    public void loginSuccessful(UserInfoPacket user) {
+    public void loginSuccessful(UserInfoPacket info) {
+        this.user = User.parseUser(info);
         loginFrame.dispose();
+        mainFrame = new MainFrame(this);
+        mainFrame.setVisible(true);
+    }
+    
+    public void registerSuccessful(UserInfoPacket info) {
+        this.user = User.parseUser(info);
+        registerFrame.dispose();
         mainFrame = new MainFrame(this);
         mainFrame.setVisible(true);
     }
     
     public void displayLoginError(String message) {
         loginFrame.showErrorMessage(message);
+    }
+    
+    public void displayRegisterError(String message) {
+        registerFrame.showErrorMessage(message);
     }
 }

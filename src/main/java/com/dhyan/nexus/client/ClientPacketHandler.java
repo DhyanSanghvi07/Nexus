@@ -63,9 +63,13 @@ public class ClientPacketHandler {
     }
     
     private static void handleLoginResponse(LoginResponsePacket packet, Client client) {
-        client.loginSuccessful(packet.getUserInfo());
+        if(client != null)
+            client.loginSuccessful(packet.getUserInfo());
     }
-    private static void handleRegisterResponse(RegisterResponsePacket packet, Client client) {}
+    private static void handleRegisterResponse(RegisterResponsePacket packet, Client client) {
+        if(client != null)
+            client.registerSuccessful(packet.getUserInfo());
+    }
     private static void handleMessage(MessagePacket packet, Client client) {}
     private static void handleMessageStatus(MessageStatusPacket packet, Client client) {}
     private static void handleUserInfo(UserInfoPacket packet, Client client) {}
@@ -75,6 +79,8 @@ public class ClientPacketHandler {
     private static void handleError(ErrorPacket packet, Client client) {
         if(packet.getCode() == 401) {
             client.displayLoginError("Invalid Credentials, Try Again!");
+        } else if(packet.getCode() == 402) {
+            client.displayRegisterError("Invalid Credentials, Try Again!");
         }
     }
     private static void handleTyping(TypingPacket packet, Client client) {}

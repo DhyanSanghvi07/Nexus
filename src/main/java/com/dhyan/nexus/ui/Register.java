@@ -4,11 +4,15 @@
  */
 package com.dhyan.nexus.ui;
 
+import com.dhyan.nexus.client.Client;
+import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.server.dao.UserDAO;
 import com.dhyan.nexus.server.model.User;
+import com.dhyan.nexus.util.PasswordUtil;
 import java.awt.Color;
 import java.sql.SQLException;
 import com.dhyan.nexus.util.ValidationUtil;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -20,11 +24,13 @@ public class Register extends javax.swing.JFrame {
     private static final Color PRIMARY = new Color(0, 200, 83);
     private static final Color SOFT_GREY = new Color(80, 80, 80);
     private int mouseX, mouseY;
-    private UserDAO userDAO = new UserDAO();
+    private final Client client;
+//    private UserDAO userDAO = new UserDAO();
     /**
      * Creates new form Register
      */
-    public Register() {
+    public Register(Client client) {
+        this.client = client;
         initComponents();
         setLocationRelativeTo(null);
     }
@@ -528,26 +534,38 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_BtnCloseMouseExited
 
     private void txtUsernameFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsernameFocusGained
+        if(txtUsername.getText().equals("Enter username"))
+            txtUsername.setText("");
         SepUsername.setForeground(PRIMARY);
     }//GEN-LAST:event_txtUsernameFocusGained
 
     private void txtUsernameFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsernameFocusLost
+        if(txtUsername.getText().trim().equals(""))
+            txtUsername.setText("Enter username");
         SepUsername.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtUsernameFocusLost
 
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
+        if(txtEmail.getText().equals("Enter email"))
+            txtEmail.setText("");
         SepEmail.setForeground(PRIMARY);
     }//GEN-LAST:event_txtEmailFocusGained
 
     private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
+        if(txtEmail.getText().trim().equals(""))
+            txtEmail.setText("Enter email");
         SepEmail.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtEmailFocusLost
 
     private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
+        if(txtPassword.getText().equals("Enter password"))
+            txtPassword.setText("");
         SepPassword.setForeground(PRIMARY);
     }//GEN-LAST:event_txtPasswordFocusGained
 
     private void txtPasswordFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusLost
+        if(txtPassword.getText().trim().equals(""))
+            txtPassword.setText("Enter password");
         SepPassword.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtPasswordFocusLost
 
@@ -580,15 +598,7 @@ public class Register extends javax.swing.JFrame {
         String password = txtPassword.getText().trim();
         
         if(isValid(email, password, username)) {
-            try {
-                User user = userDAO.register(username, email, password);
-                if(user != null)
-                    System.out.println("Success");
-                else
-                    lblMainError.setText("Registration failed.");
-            } catch(SQLException e) {
-                System.out.println(e);
-            }
+            client.sendPacket(new RegisterPacket(email, PasswordUtil.hash(password), username, 0, LocalDateTime.now()));
         }
     }//GEN-LAST:event_BtnSubmitMouseClicked
     
@@ -623,7 +633,8 @@ public class Register extends javax.swing.JFrame {
             return false;
         }
 
-        if(ValidationUtil.isLongEnough(password, 8)) {
+        if(!ValidationUtil.isLongEnough(password, 8)) {
+            System.out.println(password);
             lblPasswordError.setText("Password must be at least 8 characters.");
             return false;
         }
@@ -650,31 +661,11 @@ public class Register extends javax.swing.JFrame {
 
         return true;
     }
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Windows".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Register().setVisible(true));
+    
+    public void showErrorMessage(String message) {
+        lblMainError.setText(message);
     }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel BtnClose;
     private javax.swing.JLabel BtnSubmit;

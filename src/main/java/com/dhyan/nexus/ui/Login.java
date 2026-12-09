@@ -489,7 +489,7 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_lblHeaderMouseDragged
 
     private void toRegisterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_toRegisterMouseClicked
-        new Register().setVisible(true);
+        new Register(client).setVisible(true);
         dispose();
     }//GEN-LAST:event_toRegisterMouseClicked
 

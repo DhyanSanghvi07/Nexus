@@ -151,6 +151,9 @@ public class Serializer {
         return "<userId>"
                 + packet.getUserId()
                 + "</userId>"
+                + "<email>"
+                + packet.getEmail()
+                + "</email>"
                 + "<username>"
                 + packet.getUsername()
                 + "</username>"

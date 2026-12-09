@@ -1,6 +1,7 @@
 com\dhyan\nexus\common\packets\contacts\AddContactRequestPacket.class
 com\dhyan\nexus\server\ClientRegistry.class
 com\dhyan\nexus\ui\ContactPanel.class
+com\dhyan\nexus\client\model\Contact$Builder.class
 com\dhyan\nexus\ui\MainFrame$3.class
 com\dhyan\nexus\common\packets\user\UserInfoPacket.class
 com\dhyan\nexus\ui\Register.class
@@ -12,6 +13,7 @@ com\dhyan\nexus\ui\Login$1.class
 com\dhyan\nexus\ui\Register$5.class
 com\dhyan\nexus\server\ServerPacketHandler.class
 com\dhyan\nexus\client\ClientPacketHandler.class
+com\dhyan\nexus\client\model\User.class
 com\dhyan\nexus\common\packets\auth\LogoutPacket.class
 com\dhyan\nexus\server\dao\DAO.class
 com\dhyan\nexus\common\enums\ContactStatus.class
@@ -39,6 +41,8 @@ com\dhyan\nexus\ui\Login$6.class
 com\dhyan\nexus\common\packets\contacts\AddContactAcceptPacket.class
 com\dhyan\nexus\common\packets\user\UserStatusPacket.class
 com\dhyan\nexus\ui\OtherMessage.class
+com\dhyan\nexus\client\model\Contact.class
+com\dhyan\nexus\client\model\Message.class
 com\dhyan\nexus\ui\Register$7.class
 com\dhyan\nexus\common\packets\auth\RegisterPacket.class
 com\dhyan\nexus\server\model\Message$Builder.class
@@ -56,12 +60,14 @@ com\dhyan\nexus\ui\Register$6.class
 com\dhyan\nexus\common\packets\auth\LoginResponsePacket.class
 com\dhyan\nexus\server\db\DBConnection.class
 com\dhyan\nexus\client\ClientReader.class
+com\dhyan\nexus\client\model\Message$Builder.class
 com\dhyan\nexus\common\packets\auth\LoginPacket.class
 com\dhyan\nexus\common\enums\UserStatus.class
 com\dhyan\nexus\ui\MainFrame$1.class
 com\dhyan\nexus\common\packets\ErrorPacket.class
 com\dhyan\nexus\common\parser\XMLParser$2.class
 com\dhyan\nexus\common\packets\messages\MessageStatusPacket.class
+com\dhyan\nexus\client\model\User$Builder.class
 com\dhyan\nexus\ui\Login.class
 com\dhyan\nexus\common\packets\messages\MessagePacket.class
 com\dhyan\nexus\ui\Login$7.class

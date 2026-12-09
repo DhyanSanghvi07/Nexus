@@ -2,6 +2,9 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientPacketHandler.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientReader.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\ClientWriter.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\model\Contact.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\model\Message.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\client\model\User.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\ContactStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\MessageStatus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\enums\PacketType.java

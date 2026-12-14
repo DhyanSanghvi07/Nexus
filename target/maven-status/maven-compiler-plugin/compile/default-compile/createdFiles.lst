@@ -22,6 +22,7 @@ com\dhyan\nexus\ui\Register$1.class
 com\dhyan\nexus\ui\Login$5.class
 com\dhyan\nexus\server\ServerPacketHandler$1.class
 com\dhyan\nexus\common\parser\XMLParser$1.class
+com\dhyan\nexus\ui\MainFrame$6.class
 com\dhyan\nexus\util\PasswordUtil.class
 com\dhyan\nexus\server\model\Contact$Builder.class
 com\dhyan\nexus\ui\MainFrame.class

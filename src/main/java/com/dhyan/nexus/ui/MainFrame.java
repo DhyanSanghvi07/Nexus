@@ -32,7 +32,7 @@ public class MainFrame extends javax.swing.JFrame {
         this.client = client;
         initComponents();
         setLocationRelativeTo(null);
-        addCards(client.getContacts());
+//        addCards(client.getContacts());
     }
     
     private void addOtherMessage() {
@@ -85,6 +85,8 @@ public class MainFrame extends javax.swing.JFrame {
         ChatsIcon = new javax.swing.JLabel();
         ChatIconSep = new javax.swing.JSeparator();
         SettingsIconSep = new javax.swing.JSeparator();
+        ContactsIcon = new javax.swing.JLabel();
+        ContactsSep = new javax.swing.JSeparator();
         VerticalSep = new javax.swing.JSeparator();
         ChatsWindowScrollPane = new javax.swing.JScrollPane();
         ScrollPanePanel = new javax.swing.JPanel();
@@ -206,18 +208,41 @@ public class MainFrame extends javax.swing.JFrame {
         SettingsIconSep.setBackground(new java.awt.Color(0, 0, 0));
         SettingsIconSep.setForeground(new java.awt.Color(0, 0, 0));
 
+        ContactsIcon.setBackground(new java.awt.Color(0, 0, 0));
+        ContactsIcon.setForeground(new java.awt.Color(0, 0, 0));
+        ContactsIcon.setIcon(new javax.swing.ImageIcon("D:\\Documents\\StudyLink\\Advanced Java\\Nexus\\src\\main\\java\\com\\dhyan\\nexus\\resources\\Contacts.png")); // NOI18N
+        ContactsIcon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ContactsIcon.setOpaque(true);
+        ContactsIcon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                ContactsIconMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                ContactsIconMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                ContactsIconMouseExited(evt);
+            }
+        });
+
+        ContactsSep.setBackground(new java.awt.Color(0, 0, 0));
+        ContactsSep.setForeground(new java.awt.Color(0, 0, 0));
+
         javax.swing.GroupLayout NavigationPanelLayout = new javax.swing.GroupLayout(NavigationPanel);
         NavigationPanel.setLayout(NavigationPanelLayout);
         NavigationPanelLayout.setHorizontalGroup(
             NavigationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(ChatIconSep, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(SettingsIconSep)
+            .addComponent(ContactsSep, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(NavigationPanelLayout.createSequentialGroup()
                 .addGap(3, 3, 3)
                 .addGroup(NavigationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(ChatsIcon)
-                    .addComponent(SettingsIcon))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(ChatIconSep, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(SettingsIconSep)
+                    .addComponent(SettingsIcon)))
+            .addGroup(NavigationPanelLayout.createSequentialGroup()
+                .addGap(2, 2, 2)
+                .addComponent(ContactsIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         NavigationPanelLayout.setVerticalGroup(
             NavigationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -230,7 +255,11 @@ public class MainFrame extends javax.swing.JFrame {
                 .addComponent(SettingsIcon)
                 .addGap(2, 2, 2)
                 .addComponent(SettingsIconSep, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(556, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ContactsIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(ContactsSep, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(504, Short.MAX_VALUE))
         );
 
         VerticalSep.setBackground(new java.awt.Color(255, 255, 255));
@@ -395,13 +424,35 @@ public class MainFrame extends javax.swing.JFrame {
     private void ChatsIconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ChatsIconMouseClicked
         ChatIconSep.setForeground(PRIMARY);
         SettingsIconSep.setForeground(Color.BLACK);
+        ContactsSep.setForeground(Color.BLACK);
     }//GEN-LAST:event_ChatsIconMouseClicked
 
     private void SettingsIconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SettingsIconMouseClicked
         ChatIconSep.setForeground(Color.BLACK);
         SettingsIconSep.setForeground(PRIMARY);
+        ContactsSep.setForeground(Color.BLACK);
     }//GEN-LAST:event_SettingsIconMouseClicked
 
+    private void ContactsIconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ContactsIconMouseClicked
+        ChatIconSep.setForeground(Color.BLACK);
+        SettingsIconSep.setForeground(Color.BLACK);
+        ContactsSep.setForeground(PRIMARY);
+    }//GEN-LAST:event_ContactsIconMouseClicked
+
+    private void ContactsIconMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ContactsIconMouseEntered
+        setBackground(new Color(250, 250, 250));
+    }//GEN-LAST:event_ContactsIconMouseEntered
+
+    private void ContactsIconMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ContactsIconMouseExited
+        setBackground(Color.BLACK);
+    }//GEN-LAST:event_ContactsIconMouseExited
+
+    public static void main(String[] args) {
+        Client dummyClient = new Client();
+        MainFrame frame = new MainFrame(dummyClient);
+        frame.setVisible(true);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Background;
     private javax.swing.JLabel BtnClose;
@@ -410,6 +461,8 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane ChatScrollPane;
     private javax.swing.JLabel ChatsIcon;
     private javax.swing.JScrollPane ChatsWindowScrollPane;
+    private javax.swing.JLabel ContactsIcon;
+    private javax.swing.JSeparator ContactsSep;
     private javax.swing.JPanel Header;
     private javax.swing.JSeparator HorizontalSep;
     private javax.swing.JLabel Logo;

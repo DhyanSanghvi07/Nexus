@@ -4,83 +4,107 @@
  */
 package com.dhyan.nexus.client.model;
 
-import com.dhyan.nexus.common.enums.ContactStatus;
+import java.time.LocalDateTime;
 
 /**
  *
  * @author Admin
  */
 public class Contact {
-    private final int contactId;
-    private final int requesterId;
-    private final int recipientId;
-    private final ContactStatus status;
+    private final int userId;
+    private final String username;
+    private final String bio;
+    private final byte[] profilePic;
+    private final boolean online;
+    private final LocalDateTime lastSeen;
 
     private Contact(Builder b) {
-        this.contactId = b.contactId;
-        this.requesterId = b.requesterId;
-        this.recipientId = b.recipientId;
-        this.status = b.status;
+        this.userId = b.userId;
+        this.username = b.username;
+        this.bio = b.bio;
+        this.profilePic = b.profilePic;
+        this.online = b.online;
+        this.lastSeen = b.lastSeen;
     }
 
-    public int getContactId() {
-        return contactId;
+    public int getUserId() {
+        return userId;
     }
 
-    public int getRequesterId() {
-        return requesterId;
+    public String getUsername() {
+        return username;
     }
 
-    public int getRecipientId() {
-        return recipientId;
+    public String getBio() {
+        return bio;
     }
 
-    public ContactStatus getStatus() {
-        return status;
+    public byte[] getProfilePic() {
+        return profilePic;
+    }
+
+    public boolean isOnline() {
+        return online;
+    }
+
+    public LocalDateTime getLastSeen() {
+        return lastSeen;
     }
 
     @Override
     public String toString() {
-        return "Contact{" + "contactId=" + contactId + ", requesterId=" + requesterId + ", recipientId=" + recipientId + ", status=" + status + '}';
+        return "Contact{" +
+                "userId=" + userId +
+                ", username='" + username + '\'' +
+                ", bio='" + bio + '\'' +
+                ", online=" + online +
+                ", lastSeen=" + lastSeen +
+                '}';
     }
-    
+
     public static class Builder {
-        private int contactId;
-        private int requesterId;
-        private int recipientId;
-        private ContactStatus status;
+        private final int userId;
+        private final String username;
+        private String bio = "";
+        private byte[] profilePic;
+        private boolean online;
+        private LocalDateTime lastSeen;
 
-        public Builder(int requesterId, int recipientId, ContactStatus status) {
-            
-            if (requesterId <= 0) {
-                throw new IllegalArgumentException("Invalid receiverId!");
+        public Builder(int userId, String username) {
+            if (userId <= 0) {
+                throw new IllegalArgumentException("Invalid userId!");
             }
 
-            if (recipientId <= 0) {
-                throw new IllegalArgumentException("Invalid recipientId!");
+            if (username == null || username.isBlank()) {
+                throw new IllegalArgumentException("Username required!");
             }
-            
-            if(status==null) {
-                throw new IllegalArgumentException("Status Required!");
-            }
-            
-            if (requesterId == recipientId) {
-                throw new IllegalArgumentException("Requester and recipient cannot be the same.");
-            }
-            
-            this.requesterId = requesterId;
-            this.recipientId = recipientId;
-            this.status = status;
+
+            this.userId = userId;
+            this.username = username;
         }
 
-        public Builder contactId(int contactId) {
-            this.contactId = contactId;
+        public Builder bio(String bio) {
+            this.bio = bio;
             return this;
         }
-        
+
+        public Builder profilePic(byte[] profilePic) {
+            this.profilePic = profilePic;
+            return this;
+        }
+
+        public Builder online(boolean online) {
+            this.online = online;
+            return this;
+        }
+
+        public Builder lastSeen(LocalDateTime lastSeen) {
+            this.lastSeen = lastSeen;
+            return this;
+        }
+
         public Contact build() {
             return new Contact(this);
         }
-        
     }
 }

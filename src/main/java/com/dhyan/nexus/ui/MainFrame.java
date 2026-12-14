@@ -5,9 +5,10 @@
 package com.dhyan.nexus.ui;
 
 import com.dhyan.nexus.client.Client;
+import com.dhyan.nexus.client.model.Contact;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.FlowLayout;
+import java.util.List;
 import javax.swing.JPanel;
 
 /**
@@ -31,7 +32,7 @@ public class MainFrame extends javax.swing.JFrame {
         this.client = client;
         initComponents();
         setLocationRelativeTo(null);
-        addCards();
+        addCards(client.getContacts());
     }
     
     private void addOtherMessage() {
@@ -54,14 +55,13 @@ public class MainFrame extends javax.swing.JFrame {
         ChatPanel.add(wrapper);
     }
     
-    private void addCards() {
-        ScrollPanePanel.add(new ContactPanel("Dhyan Sanghvi", "22/07/2026 09:17"));
-        ScrollPanePanel.add(new ContactPanel("Uannti Sanghvi", "22/07/2026 09:17"));
-        ScrollPanePanel.add(new ContactPanel("Falu Sanghvi", "22/07/2026 09:17"));
-        ScrollPanePanel.add(new ContactPanel("Dharmesh Sanghvi", "22/07/2026 09:17"));
-        ScrollPanePanel.add(new ContactPanel("Krishil Dhami", "22/07/2026 09:17"));
-        ScrollPanePanel.add(new ContactPanel("Sanghvi Dhyan", "22/07/2026 09:17"));
-        ScrollPanePanel.add(new ContactPanel("Dhyan", "22/07/2026 09:17"));
+    private void addCards(List<Contact> contacts) {
+        for(Contact contact: contacts){
+            ContactPanel panel = new ContactPanel(contact);
+            ScrollPanePanel.add(panel);
+        }
+        ScrollPanePanel.revalidate();
+        ScrollPanePanel.repaint();
     }
     /**
      * This method is called from within the constructor to initialize the form.

@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.dhyan.nexus.ui;
+import com.dhyan.nexus.client.model.Contact;
 
 /**
  *
@@ -13,10 +14,16 @@ public class ContactPanel extends javax.swing.JPanel {
     /**
      * Creates new form ContactPanel
      */
-    public ContactPanel(String userName, String lastSeen) {
+    public ContactPanel(Contact contact) {
         initComponents();
-        Namelbl.setText(userName);
-        DateTimelbl.setText("Last Seen: " + lastSeen);
+        
+        Namelbl.setText(contact.getUsername());
+        if(contact.isOnline())
+            DateTimelbl.setText("Online");
+        else if(contact.getLastSeen() != null)
+            DateTimelbl.setText("Last Seen: " + contact.getLastSeen());
+        else
+            DateTimelbl.setText("Offline");
     }
 
     /**

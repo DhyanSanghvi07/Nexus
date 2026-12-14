@@ -6,6 +6,8 @@ package com.dhyan.nexus.client.model;
 
 import com.dhyan.nexus.common.packets.user.UserInfoPacket;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -18,6 +20,7 @@ public class User {
     private final String bio;
     private final byte[] profilePic;
     private final LocalDateTime lastSeen;
+    private List<Contact> contacts;
 
     public int getId() {
         return id;
@@ -42,6 +45,22 @@ public class User {
     public LocalDateTime getLastSeen() {
         return lastSeen;
     }
+    
+    public List<Contact> getContacts() {
+        return new ArrayList<>(this.contacts);
+    }
+    
+    public void setContacts(List<Contact> contacts) {
+        this.contacts = contacts == null ? new ArrayList<>() : new ArrayList<>(contacts);
+    }
+    
+    public void addContact(Contact contact) {
+        this.contacts.add(contact);
+    }
+    
+    public void removeContact(int userId) {
+        this.contacts.removeIf((contact) -> contact.getUserId() == userId);
+    }
 
     @Override
     public String toString() {
@@ -56,6 +75,7 @@ public class User {
         this.bio = b.bio;
         this.profilePic = b.profilePic;
         this.lastSeen = b.lastSeen;
+        this.contacts = new ArrayList<>();
     }
     
     public static class Builder {

@@ -16,8 +16,6 @@ import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
 import com.dhyan.nexus.common.packets.user.UserInfoPacket;
 import com.dhyan.nexus.common.packets.user.UserStatusPacket;
-import com.dhyan.nexus.ui.Login;
-import com.dhyan.nexus.ui.MainFrame;
 
 /**
  *
@@ -59,6 +57,8 @@ public class ClientPacketHandler {
             case PacketType.TYPING:
                 handleTyping((TypingPacket) packet, client);
                 break;
+            default:
+                System.out.println("Invalid Packet");
         }
     }
     

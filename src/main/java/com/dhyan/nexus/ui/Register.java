@@ -6,11 +6,8 @@ package com.dhyan.nexus.ui;
 
 import com.dhyan.nexus.client.Client;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
-import com.dhyan.nexus.server.dao.UserDAO;
-import com.dhyan.nexus.server.model.User;
 import com.dhyan.nexus.util.PasswordUtil;
 import java.awt.Color;
-import java.sql.SQLException;
 import com.dhyan.nexus.util.ValidationUtil;
 import java.time.LocalDateTime;
 
@@ -588,7 +585,7 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_toLoginMouseExited
 
     private void toLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_toLoginMouseClicked
-//        new Login().setVisible(true);
+        new Login(this.client).setVisible(true);
         dispose();
     }//GEN-LAST:event_toLoginMouseClicked
 

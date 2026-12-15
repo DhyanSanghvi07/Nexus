@@ -16,6 +16,7 @@ com\dhyan\nexus\client\ClientPacketHandler.class
 com\dhyan\nexus\client\model\User.class
 com\dhyan\nexus\common\packets\auth\LogoutPacket.class
 com\dhyan\nexus\server\dao\DAO.class
+com\dhyan\nexus\ui\PendingContactRequestPanel.class
 com\dhyan\nexus\common\enums\ContactStatus.class
 com\dhyan\nexus\server\dao\UserDAO.class
 com\dhyan\nexus\ui\Register$1.class
@@ -60,12 +61,16 @@ com\dhyan\nexus\server\model\User$Builder.class
 com\dhyan\nexus\ui\Register$6.class
 com\dhyan\nexus\common\packets\auth\LoginResponsePacket.class
 com\dhyan\nexus\server\db\DBConnection.class
+com\dhyan\nexus\ui\ContactsNavigationPanel.class
 com\dhyan\nexus\client\ClientReader.class
 com\dhyan\nexus\client\model\Message$Builder.class
 com\dhyan\nexus\common\packets\auth\LoginPacket.class
 com\dhyan\nexus\common\enums\UserStatus.class
+com\dhyan\nexus\ui\PendingContactRequestPanel$2.class
 com\dhyan\nexus\ui\MainFrame$1.class
 com\dhyan\nexus\common\packets\ErrorPacket.class
+com\dhyan\nexus\ui\ContactsNavigationPanel$1.class
+com\dhyan\nexus\ui\PendingContactRequestPanel$1.class
 com\dhyan\nexus\common\parser\XMLParser$2.class
 com\dhyan\nexus\common\packets\messages\MessageStatusPacket.class
 com\dhyan\nexus\client\model\User$Builder.class
@@ -73,6 +78,7 @@ com\dhyan\nexus\ui\Login.class
 com\dhyan\nexus\common\packets\messages\MessagePacket.class
 com\dhyan\nexus\ui\Login$7.class
 com\dhyan\nexus\server\model\User.class
+com\dhyan\nexus\ui\ContactsNavigationPanel$2.class
 com\dhyan\nexus\ui\MainFrame$2.class
 com\dhyan\nexus\ui\MainFrame$5.class
 com\dhyan\nexus\ui\Register$2.class

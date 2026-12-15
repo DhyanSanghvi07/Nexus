@@ -198,7 +198,7 @@
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="VerticalSep" max="32767" attributes="0"/>
+                  <Component id="VerticalSep" pref="0" max="32767" attributes="0"/>
                   <Component id="RightPanel" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -224,7 +224,7 @@
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="ChatIconSep" alignment="0" max="32767" attributes="0"/>
+                      <Component id="ChatIconSep" alignment="0" pref="45" max="32767" attributes="0"/>
                       <Component id="SettingsIconSep" alignment="0" max="32767" attributes="0"/>
                       <Component id="ContactsSep" alignment="1" max="32767" attributes="0"/>
                       <Group type="102" attributes="0">
@@ -532,7 +532,9 @@
                         </Property>
                       </Properties>
 
-                      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBoxLayout"/>
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBoxLayout">
+                        <Property name="axis" type="int" value="1"/>
+                      </Layout>
                     </Container>
                   </SubComponents>
                 </Container>

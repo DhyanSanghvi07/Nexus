@@ -22,4 +22,5 @@ public enum PacketType {
     ERROR,
     LOGIN_RESPONSE,
     REGISTER_RESPONSE,
+    CONTACT_REQUEST_RECEIVED_PACKET,
 }

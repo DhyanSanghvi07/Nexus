@@ -29,6 +29,7 @@ public class ClientReader implements Runnable {
             String xml;
             while((xml = in.readLine()) != null) {
                 Packet packet = XMLParser.parse(xml);
+                System.out.println(packet);
                 ClientPacketHandler.handle(packet, client);
             }
     	} catch(IOException e) {

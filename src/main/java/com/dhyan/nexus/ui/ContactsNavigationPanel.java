@@ -4,7 +4,13 @@
  */
 package com.dhyan.nexus.ui;
 
+import com.dhyan.nexus.client.Client;
+import com.dhyan.nexus.client.model.ContactRequest;
+import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.util.ValidationUtil;
 import java.awt.Color;
+import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  *
@@ -13,18 +19,43 @@ import java.awt.Color;
 public class ContactsNavigationPanel extends javax.swing.JPanel {
     private static final Color PRIMARY = new Color(0, 200, 83);
     private static final Color SOFT_GREY = new Color(80, 80, 80);
+    private Client client;
     /**
      * Creates new form ContactsNavigationPanel
      */
-    public ContactsNavigationPanel() {
+    public ContactsNavigationPanel(Client client) {
+        this.client = client;
         initComponents();
-        PendingRequestScrollPanePanel.add(new PendingContactRequestPanel());
-        PendingRequestScrollPanePanel.add(new PendingContactRequestPanel());
-        PendingRequestScrollPanePanel.add(new PendingContactRequestPanel());
+    }
+    
+    public void showErrorMessage(String message) {
+        lblAddFrndError.setText(message);
+    }
+    
+    private void sendContactRequest(){
+        String userName = AddFrndtxt.getText().trim();
+        
+        if(userName.equals("") || userName.equals("Enter Username")) {
+            lblAddFrndError.setText("Please enter the username before submitting!");
+            return;
+        }
+        if(!ValidationUtil.isLongEnough(userName, 2)) {
+            lblAddFrndError.setText("Username should be greater than 1 character!");
+            return;
+        }
+        
+        client.sendPacket(new AddContactRequestPacket(userName, 0, LocalDateTime.now()));
+        AddFrndtxt.setText("");
+    }
+    
+    public void addPendingRequests(List<ContactRequest> requests){
+        for(ContactRequest request: requests){
+            PendingRequestScrollPanePanel.add(new PendingContactRequestPanel(request.getRequesterUsername()));
+        }
         PendingRequestScrollPanePanel.revalidate();
         PendingRequestScrollPanePanel.repaint();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -212,13 +243,11 @@ public class ContactsNavigationPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_AddFrndtxtFocusLost
 
     private void AddFrndtxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddFrndtxtActionPerformed
-        String userName = AddFrndtxt.getText().trim();
-        System.out.println(userName);
+        sendContactRequest();
     }//GEN-LAST:event_AddFrndtxtActionPerformed
 
     private void AddBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AddBtnMouseClicked
-        String userName = AddFrndtxt.getText().trim();
-        System.out.println(userName);
+        sendContactRequest();
     }//GEN-LAST:event_AddBtnMouseClicked
 
     private void AddBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AddBtnMouseEntered

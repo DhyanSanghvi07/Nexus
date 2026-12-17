@@ -20,7 +20,8 @@ public class User {
     private final String bio;
     private final byte[] profilePic;
     private final LocalDateTime lastSeen;
-    private List<Contact> contacts;
+    private List<ClientContact> contacts;
+    private List<ContactRequest> pendingRequests;
 
     public int getId() {
         return id;
@@ -46,22 +47,38 @@ public class User {
         return lastSeen;
     }
     
-    public List<Contact> getContacts() {
+    public List<ClientContact> getContacts() {
         return new ArrayList<>(this.contacts);
     }
     
-    public void setContacts(List<Contact> contacts) {
+    public void setContacts(List<ClientContact> contacts) {
         this.contacts = contacts == null ? new ArrayList<>() : new ArrayList<>(contacts);
     }
     
-    public void addContact(Contact contact) {
+    public void addContact(ClientContact contact) {
         this.contacts.add(contact);
     }
     
     public void removeContact(int userId) {
         this.contacts.removeIf((contact) -> contact.getUserId() == userId);
     }
-
+    
+    public List<ContactRequest> getPendingRequests() {
+        return new ArrayList<>(pendingRequests);
+    }
+    
+    public void setPendingRequests(List<ContactRequest> requests) {
+        this.pendingRequests = requests == null ? new ArrayList<>() : new ArrayList<>(requests);
+    }
+    
+    public void addPendingRequest(ContactRequest request) {
+        this.pendingRequests.add(request);
+    }
+    
+    public void removePendingRequest(int userId) {
+        this.pendingRequests.removeIf((request) -> request.getRequesterId() == userId);
+    }
+    
     @Override
     public String toString() {
         return "User{" + "id=" + id + ", username=" + username + ", email=" + email + ", bio=" + bio + ", lastSeen=" + lastSeen + '}';
@@ -76,6 +93,7 @@ public class User {
         this.profilePic = b.profilePic;
         this.lastSeen = b.lastSeen;
         this.contacts = new ArrayList<>();
+        this.pendingRequests = new ArrayList<>();
     }
     
     public static class Builder {

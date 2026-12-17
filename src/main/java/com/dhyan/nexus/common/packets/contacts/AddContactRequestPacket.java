@@ -13,14 +13,14 @@ import java.time.LocalDateTime;
  * @author Admin
  */
 public class AddContactRequestPacket extends Packet{
-    private final int receiverId;
+    private final String username;
 
-    public AddContactRequestPacket(int receiverId, int packetId, LocalDateTime timestamp) {
+    public AddContactRequestPacket(String username, int packetId, LocalDateTime timestamp) {
         super(PacketType.ADD_CONTACT_REQUEST, packetId, timestamp);
-        this.receiverId = receiverId;
+        this.username = username;
     }
 
-    public int getReceiverId() {
-        return receiverId;
+    public String getUsername() {
+        return username;
     }
 }

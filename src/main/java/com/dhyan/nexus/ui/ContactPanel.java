@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.dhyan.nexus.ui;
-import com.dhyan.nexus.client.model.Contact;
+import com.dhyan.nexus.client.model.ClientContact;
 
 /**
  *
@@ -14,7 +14,7 @@ public class ContactPanel extends javax.swing.JPanel {
     /**
      * Creates new form ContactPanel
      */
-    public ContactPanel(Contact contact) {
+    public ContactPanel(ClientContact contact) {
         initComponents();
         
         Namelbl.setText(contact.getUsername());

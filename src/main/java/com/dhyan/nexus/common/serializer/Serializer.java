@@ -14,6 +14,7 @@ import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
@@ -89,6 +90,8 @@ public class Serializer {
                 return getAddContactAcceptDetails((AddContactAcceptPacket) packet);
             case PacketType.ADD_CONTACT_REQUEST:
                 return getAddContactRequestDetails((AddContactRequestPacket) packet);
+            case PacketType.CONTACT_REQUEST_RECEIVED_PACKET:
+                return getContactRequestReceivedDetailes((ContactRequestReceivedPacket) packet);
             case PacketType.ERROR:
                 return getErrorDetails((ErrorPacket) packet);
             default:
@@ -186,9 +189,23 @@ public class Serializer {
                 + "</userId>";
     }
     private static String getAddContactRequestDetails(AddContactRequestPacket packet) {
-        return "<receiverId>"
-                + packet.getReceiverId()
-                + "</receiverId>";
+        return "<username>"
+                + packet.getUsername()
+                + "</username>";
+    }
+    private static String getContactRequestReceivedDetailes(ContactRequestReceivedPacket packet) {
+        return "<requesterId>"
+                + packet.getRequesterId()
+                + "</requesterId>"
+                + "<recipientId>"
+                + + packet.getRecipientId()
+                + "</recipientId>"
+                + "<requesterUsername>"
+                + packet.getRequesterUsername()
+                + "</requesterUsername>"
+                + "<requesterProfilePic>"
+                + packet.getRequesterProfilePic()
+                + "</requesterProfilePic>";
     }
     private static String getErrorDetails(ErrorPacket packet) {
         return "<code>"

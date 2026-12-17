@@ -4,7 +4,8 @@
  */
 package com.dhyan.nexus.client;
 
-import com.dhyan.nexus.client.model.Contact;
+import com.dhyan.nexus.client.model.ClientContact;
+import com.dhyan.nexus.client.model.ContactRequest;
 import com.dhyan.nexus.common.packets.Packet;
 import com.dhyan.nexus.common.packets.user.UserInfoPacket;
 import com.dhyan.nexus.ui.Login;
@@ -31,11 +32,10 @@ public class Client {
     private Register registerFrame;
     private MainFrame mainFrame;
     private User user;
-    private List<Contact> dummy = new ArrayList<>(List.of(
-        new Contact.Builder(1, "Dhyan").bio("Yellow").online(true).build(),
-        new Contact.Builder(2, "Unnati").bio("Sleeping").online(false).build(),
-        new Contact.Builder(3, "Falu").bio("Travelling").online(true).build(),
-        new Contact.Builder(4, "Dharmesh").bio("Working!!").online(false).build()
+    private List<ClientContact> dummy = new ArrayList<>(List.of(new ClientContact.Builder(1, "Dhyan").bio("Yellow").online(true).build(),
+        new ClientContact.Builder(2, "Unnati").bio("Sleeping").online(false).build(),
+        new ClientContact.Builder(3, "Falu").bio("Travelling").online(true).build(),
+        new ClientContact.Builder(4, "Dharmesh").bio("Working!!").online(false).build()
     ));
             
     public void connect() {
@@ -77,14 +77,19 @@ public class Client {
     
     public void loginSuccessful(UserInfoPacket info) {
         this.user = User.parseUser(info);
-        loginFrame.dispose();
+        this.loginFrame.setVisible(false);
+        this.loginFrame.dispose();
+        this.loginFrame = null;
         mainFrame = new MainFrame(this);
         mainFrame.setVisible(true);
     }
     
     public void registerSuccessful(UserInfoPacket info) {
+        System.out.println("Here......3");
         this.user = User.parseUser(info);
-        registerFrame.dispose();
+        this.registerFrame.setVisible(false);
+        this.registerFrame.dispose();
+        this.registerFrame = null;
         mainFrame = new MainFrame(this);
         mainFrame.setVisible(true);
     }
@@ -97,9 +102,22 @@ public class Client {
         registerFrame.showErrorMessage(message);
     }
     
+    public void displayAddFriendError(String message) {
+        mainFrame.showAddFriendErrorMessage(message);
+    }
+    
     // Contacts
-    public List<Contact> getContacts(){
+    public List<ClientContact> getContacts() {
         user.setContacts(dummy);
         return new ArrayList<>(user.getContacts());
+    }
+    
+    public List<ContactRequest> getPendingRequests() {
+        return new ArrayList<>(user.getPendingRequests());
+    }
+    
+    public void addPendingContactRequest(ContactRequest request){
+        user.addPendingRequest(request);
+        mainFrame.addPendingContactRequest(request);
     }
 }

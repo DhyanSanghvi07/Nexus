@@ -5,9 +5,11 @@
 package com.dhyan.nexus.ui;
 
 import com.dhyan.nexus.client.Client;
-import com.dhyan.nexus.client.model.Contact;
+import com.dhyan.nexus.client.model.ClientContact;
+import com.dhyan.nexus.client.model.ContactRequest;
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JPanel;
 
@@ -18,11 +20,10 @@ import javax.swing.JPanel;
 
 
 public class MainFrame extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
     private static final Color PRIMARY = new Color(0, 200, 83);
     private int mouseX, mouseY;
     private final Client client;
+    private final ContactsNavigationPanel contactsNavigationPanel;
 
     /**
      * Creates new form MainFrame
@@ -33,6 +34,20 @@ public class MainFrame extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         initializeChatScrollPane();
+        contactsNavigationPanel = new ContactsNavigationPanel(client);
+    }
+    
+    public void showAddFriendErrorMessage(String message){
+        contactsNavigationPanel.showErrorMessage(message);
+    }
+    
+    public void reRenderPendingContacts(){
+        ScrollPanePanel.revalidate();
+        ScrollPanePanel.repaint();
+    }
+    
+    public void addPendingContactRequest(ContactRequest request) {
+        contactsNavigationPanel.addPendingRequests(List.of(request));
     }
     
     private void addOtherMessage() {
@@ -55,8 +70,8 @@ public class MainFrame extends javax.swing.JFrame {
         ChatPanel.add(wrapper);
     }
     
-    private void addCards(List<Contact> contacts) {
-        for(Contact contact: contacts){
+    private void addCards(List<ClientContact> contacts) {
+        for(ClientContact contact: contacts){
             ContactPanel panel = new ContactPanel(contact);
             ScrollPanePanel.add(panel);
         }
@@ -410,7 +425,8 @@ public class MainFrame extends javax.swing.JFrame {
     
     private void initializeContactsPane(){
         ScrollPanePanel.removeAll();
-        ScrollPanePanel.add(new ContactsNavigationPanel());
+        contactsNavigationPanel.addPendingRequests(this.client.getPendingRequests());
+        ScrollPanePanel.add(contactsNavigationPanel);
         ScrollPanePanel.revalidate();
         ScrollPanePanel.repaint();
     }
@@ -468,12 +484,6 @@ public class MainFrame extends javax.swing.JFrame {
     private void ContactsIconMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ContactsIconMouseExited
         setBackground(Color.BLACK);
     }//GEN-LAST:event_ContactsIconMouseExited
-
-//    public static void main(String[] args) {
-//        Client dummyClient = new Client();
-//        MainFrame frame = new MainFrame(dummyClient);
-//        frame.setVisible(true);
-//    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Background;

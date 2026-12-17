@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.dhyan.nexus.ui;
-import com.dhyan.nexus.client.model.Contact;
 import java.awt.Color;
 
 /**
@@ -14,11 +13,13 @@ public class PendingContactRequestPanel extends javax.swing.JPanel {
     private static final Color PRIMARY = new Color(0, 200, 83);
     /**
      * Creates new form ContactPanel
+     * @param username
      */
-    public PendingContactRequestPanel() {
+    public PendingContactRequestPanel(String username) {
         initComponents();
+        Namelbl.setText(username);
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

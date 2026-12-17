@@ -489,13 +489,16 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_lblHeaderMouseDragged
 
     private void toRegisterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_toRegisterMouseClicked
-        new Register(client).setVisible(true);
+        Register registerFrame = new Register(client);
+        client.setRegisterFrame(registerFrame);
+        registerFrame.setVisible(true);
         dispose();
     }//GEN-LAST:event_toRegisterMouseClicked
 
     private void BtnSubmitMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BtnSubmitMouseClicked
         String email = txtEmail.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
+        System.out.println(password);
         if(isValid(email, password)) {
             client.sendPacket(new LoginPacket(0, LocalDateTime.now(), email, PasswordUtil.hash(password)));
         }

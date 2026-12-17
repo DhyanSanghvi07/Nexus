@@ -22,7 +22,6 @@ public class Register extends javax.swing.JFrame {
     private static final Color SOFT_GREY = new Color(80, 80, 80);
     private int mouseX, mouseY;
     private final Client client;
-//    private UserDAO userDAO = new UserDAO();
     /**
      * Creates new form Register
      */
@@ -585,7 +584,9 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_toLoginMouseExited
 
     private void toLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_toLoginMouseClicked
-        new Login(this.client).setVisible(true);
+        Login loginFrame = new Login(client);
+        client.setLoginFrame(loginFrame);
+        loginFrame.setVisible(true);
         dispose();
     }//GEN-LAST:event_toLoginMouseClicked
 
@@ -615,18 +616,8 @@ public class Register extends javax.swing.JFrame {
             return false;
         }
 
-        if(!ValidationUtil.isUsernameAvailable(username)) {
-            lblUsernameError.setText("Username already taken. Please choose another.");
-            return false;
-        }
-
         if(!ValidationUtil.isEmailValid(email)) {
             lblEmailError.setText("Invalid email format!");
-            return false;
-        }
-
-        if(!ValidationUtil.isEmailAvailable(email)) {
-            lblMainError.setText("Email already exists. Please login.");
             return false;
         }
 

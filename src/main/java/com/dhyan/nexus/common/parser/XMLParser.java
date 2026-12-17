@@ -16,6 +16,7 @@ import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
@@ -131,7 +132,7 @@ public class XMLParser {
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
-                                                + "<receiverId>(.*?)</receiverId>\\s*"
+                                                + "<username>(.*?)</username>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
         put(PacketType.ADD_CONTACT_ACCEPT, "<packet>\\s*"
@@ -147,7 +148,18 @@ public class XMLParser {
                                             + "<packetId>(.*?)</packetId>\\s*"
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
-                                                + "<receiverId>(.*?)</receiverId>\\s*"
+                                                + "<username>(.*?)</username>\\s*"
+                                            + "</payload>\\s*"
+                                    + "</packet>");
+        put(PacketType.CONTACT_REQUEST_RECEIVED_PACKET, "<packet>\\s*"
+                                            + "<type>(.*?)</type>\\s*"
+                                            + "<packetId>(.*?)</packetId>\\s*"
+                                            + "<timestamp>(.*?)</timestamp>\\s*"
+                                            + "<payload>\\s*"
+                                                + "<requesterId>(.*?)</requesterId>\\s*"
+                                                + "<recipientId>(.*?)</recipientId>\\s*"
+                                                + "<requesterUsername>(.*?)</requesterUsername>\\s*"
+                                                + "<requesterProfilePic>(.*?)</requesterProfilePic>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
         put(PacketType.ERROR, "<packet>\\s*"
@@ -219,7 +231,9 @@ public class XMLParser {
             case PacketType.ADD_CONTACT_ACCEPT:
                 return new AddContactAcceptPacket(Integer.parseInt(matcher.group(4)), packetId, timestamp);
             case PacketType.ADD_CONTACT_REQUEST:
-                return new AddContactRequestPacket(Integer.parseInt(matcher.group(4)), packetId, timestamp);
+                return new AddContactRequestPacket(matcher.group(4), packetId, timestamp);
+            case PacketType.CONTACT_REQUEST_RECEIVED_PACKET:
+                return new ContactRequestReceivedPacket(Integer.parseInt(matcher.group(4)), Integer.parseInt(matcher.group(5)), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp);
             case PacketType.ERROR:
                 return new ErrorPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), packetId, timestamp);
             default:

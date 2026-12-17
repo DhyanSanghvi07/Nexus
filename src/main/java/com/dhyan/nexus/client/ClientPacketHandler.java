@@ -4,6 +4,7 @@
  */
 package com.dhyan.nexus.client;
 
+import com.dhyan.nexus.client.model.ContactRequest;
 import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.ErrorPacket;
 import com.dhyan.nexus.common.packets.Packet;
@@ -11,6 +12,7 @@ import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
@@ -51,6 +53,9 @@ public class ClientPacketHandler {
             case PacketType.ADD_CONTACT_ACCEPT:
                 handleAddContactAccept((AddContactAcceptPacket) packet, client);
                 break;
+            case PacketType.CONTACT_REQUEST_RECEIVED_PACKET:
+                handleContactRequestReceivedPacket((ContactRequestReceivedPacket) packet, client);
+                break;
             case PacketType.ERROR:
                 handleError((ErrorPacket) packet, client);
                 break;
@@ -67,6 +72,7 @@ public class ClientPacketHandler {
             client.loginSuccessful(packet.getUserInfo());
     }
     private static void handleRegisterResponse(RegisterResponsePacket packet, Client client) {
+        System.out.println("Here.....2");
         if(client != null)
             client.registerSuccessful(packet.getUserInfo());
     }
@@ -75,12 +81,27 @@ public class ClientPacketHandler {
     private static void handleUserInfo(UserInfoPacket packet, Client client) {}
     private static void handleUserStatus(UserStatusPacket packet, Client client) {}
     private static void handleAddContactRequest(AddContactRequestPacket packet, Client client) {}
+    private static void handleContactRequestReceivedPacket(ContactRequestReceivedPacket packet, Client client) {
+        client.addPendingContactRequest(new ContactRequest(packet.getRequesterId(), packet.getRecipientId(), packet.getRequesterUsername(), packet.getRequesterProfilePic()));
+    }
     private static void handleAddContactAccept(AddContactAcceptPacket packet, Client client) {}
     private static void handleError(ErrorPacket packet, Client client) {
-        if(packet.getCode() == 401) {
-            client.displayLoginError("Invalid Credentials, Try Again!");
-        } else if(packet.getCode() == 402) {
-            client.displayRegisterError("Invalid Credentials, Try Again!");
+        String packetMessage = packet.getMessage();
+        System.out.println(packet.getCode());
+        switch(packet.getCode()) {
+            case 405:
+            case 401:
+                client.displayLoginError(packetMessage);
+                break;
+            case 402:
+            case 403:
+                client.displayRegisterError(packetMessage);
+                break;
+            case 406:
+            case 407:
+            case 408:
+                client.displayAddFriendError(packetMessage);
+                break;
         }
     }
     private static void handleTyping(TypingPacket packet, Client client) {}

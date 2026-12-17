@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
  *
  * @author Admin
  */
-public class Contact {
+public class ClientContact {
     private final int userId;
     private final String username;
     private final String bio;
@@ -18,7 +18,7 @@ public class Contact {
     private final boolean online;
     private final LocalDateTime lastSeen;
 
-    private Contact(Builder b) {
+    private ClientContact(Builder b) {
         this.userId = b.userId;
         this.username = b.username;
         this.bio = b.bio;
@@ -103,8 +103,8 @@ public class Contact {
             return this;
         }
 
-        public Contact build() {
-            return new Contact(this);
+        public ClientContact build() {
+            return new ClientContact(this);
         }
     }
 }

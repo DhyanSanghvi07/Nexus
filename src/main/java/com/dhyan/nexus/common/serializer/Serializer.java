@@ -135,8 +135,11 @@ public class Serializer {
         return "<messageId>"
                 + packet.getMessageId()
                 + "</messageId>"
+                + "<senderUsername>"
+                + packet.getSenderUsername()
+                + "</senderUsername>"
                 + "<receiverUserName>"
-                + packet.getReceiverUserName()
+                + packet.getReceiverUsername()
                 + "</receiverUserName>"
                 + "<body>"
                 + packet.getBody()

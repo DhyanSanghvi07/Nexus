@@ -16,8 +16,6 @@ import java.time.LocalDateTime;
  * @author Admin
  */
 public class Login extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
     private static final Color PRIMARY = new Color(0, 200, 83);
     private static final Color SOFT_GREY = new Color(80, 80, 80);
     private int mouseX, mouseY;
@@ -234,7 +232,7 @@ public class Login extends javax.swing.JFrame {
 
         txtPassword.setBackground(new java.awt.Color(0, 0, 0));
         txtPassword.setForeground(new java.awt.Color(255, 255, 255));
-        txtPassword.setText("********");
+        txtPassword.setText("@*@*@*@*");
         txtPassword.setBorder(null);
         txtPassword.setCaretColor(new java.awt.Color(0, 200, 83));
         txtPassword.setSelectedTextColor(new java.awt.Color(0, 200, 83));
@@ -468,14 +466,14 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_txtEmailFocusLost
 
     private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
-        if(txtPassword.getPassword().equals("********"))
+        if(txtPassword.getPassword().equals("@*@*@*@*"))
             txtPassword.setText("");
         SepPassword.setForeground(PRIMARY);
     }//GEN-LAST:event_txtPasswordFocusGained
 
     private void txtPasswordFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusLost
         if(txtPassword.getPassword().equals(""))
-            txtPassword.setText("********");
+            txtPassword.setText("@*@*@*@*");
         SepPassword.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtPasswordFocusLost
 

@@ -7,10 +7,12 @@ package com.dhyan.nexus.ui;
 import com.dhyan.nexus.client.Client;
 import com.dhyan.nexus.client.model.ClientContact;
 import com.dhyan.nexus.client.model.ContactRequest;
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.util.ArrayList;
 import java.util.List;
+import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
 /**
@@ -24,6 +26,7 @@ public class MainFrame extends javax.swing.JFrame {
     private int mouseX, mouseY;
     private final Client client;
     private final ContactsNavigationPanel contactsNavigationPanel;
+    private ClientContact selectedContact = null;
 
     /**
      * Creates new form MainFrame
@@ -33,8 +36,8 @@ public class MainFrame extends javax.swing.JFrame {
         this.client = client;
         initComponents();
         setLocationRelativeTo(null);
-        initializeChatScrollPane();
         contactsNavigationPanel = new ContactsNavigationPanel(client);
+        initializeChatScrollPane();
     }
     
     public void showAddFriendErrorMessage(String message){
@@ -50,34 +53,74 @@ public class MainFrame extends javax.swing.JFrame {
         contactsNavigationPanel.addPendingRequests(List.of(request));
     }
     
-    private void addOtherMessage() {
+//    public loadUserMessages(String ){
+//        
+//    }
+    
+    private void addOtherMessage(String body) {
+        OtherMessage message = new OtherMessage(body);
         JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 5));
         wrapper.setOpaque(false);
-
-        OtherMessage message = new OtherMessage();
-
-        wrapper.add(message);
+        wrapper.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        wrapper.add(message, BorderLayout.WEST);
+        int height = wrapper.getPreferredSize().height;
+        wrapper.setMaximumSize(new Dimension(Integer.MAX_VALUE, height));
         ChatPanel.add(wrapper);
+        ChatPanel.revalidate();
+        ChatPanel.repaint();
     }
     
-    private void addMyMessage() {
-        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
+    private void addMyMessage(String body) {
+        MyMessage message = new MyMessage(body);
+        JPanel wrapper = new JPanel(new BorderLayout());
         wrapper.setOpaque(false);
-
-        MyMessage message = new MyMessage();
-
-        wrapper.add(message);
+        wrapper.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        wrapper.add(message, BorderLayout.EAST);
+        int height = wrapper.getPreferredSize().height;
+        wrapper.setMaximumSize(new Dimension(Integer.MAX_VALUE, height));
         ChatPanel.add(wrapper);
+        ChatPanel.revalidate();
+        ChatPanel.repaint();
+    }
+    
+    public void openConversation(ClientContact contact) {
+        selectedContact = contact;
+        ChatPanel.removeAll();
+        ChatPanel.revalidate();
+        ChatPanel.repaint();
+        addSentMessage("Kem Cho? Tamne kem chee, My name is Dhyan Dharmesh Sanghvi, If your are reading this entire message then i have to inform you that this is a sample message! and you are dum for reading this entire message that i have written becasue i am just testing a condition!");
+        addOtherMessage("Majja ma");
+        addOtherMessage("tame kem?");
+        addSentMessage("First class");
+        ChatScrollPane.getVerticalScrollBar().setValue(ChatScrollPane.getVerticalScrollBar().getMaximum());
+    }
+    
+    public void addSentMessage(String body) {
+        addMyMessage(body);
+    }
+
+    public void addReceivedMessage(String body) {
+        addOtherMessage(body);
+    }
+    
+    private void sendCurrentMessage() {
+        String body = MessageTxt.getText().trim();
+        if (selectedContact == null || body.isBlank()) {
+            return;
+        }
+        // client.sendPacket(new MessagePacket(...));
+        addSentMessage(body);
+        MessageTxt.setText("");
     }
     
     private void addCards(List<ClientContact> contacts) {
         for(ClientContact contact: contacts){
-            ContactPanel panel = new ContactPanel(contact);
+            ContactPanel panel = new ContactPanel(this, contact);
             ScrollPanePanel.add(panel);
         }
         ScrollPanePanel.revalidate();
         ScrollPanePanel.repaint();
-    }   
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -109,7 +152,7 @@ public class MainFrame extends javax.swing.JFrame {
         MessagePanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        MessageTxt = new javax.swing.JTextArea();
         ChatScrollPane = new javax.swing.JScrollPane();
         ChatPanel = new javax.swing.JPanel();
 
@@ -300,19 +343,25 @@ public class MainFrame extends javax.swing.JFrame {
         jLabel1.setMaximumSize(new java.awt.Dimension(30, 30));
         jLabel1.setOpaque(true);
         jLabel1.setPreferredSize(new java.awt.Dimension(30, 30));
+        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel1MouseClicked(evt);
+            }
+        });
 
         jScrollPane1.setBackground(new java.awt.Color(50, 50, 50));
         jScrollPane1.setForeground(new java.awt.Color(255, 255, 255));
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jTextArea1.setLineWrap(true);
-        jTextArea1.setRows(1);
-        jTextArea1.setTabSize(4);
-        jTextArea1.setCaretColor(new java.awt.Color(0, 200, 83));
-        jTextArea1.setMaximumSize(new java.awt.Dimension(232, 40));
-        jTextArea1.setSelectionColor(new java.awt.Color(0, 200, 83));
-        jScrollPane1.setViewportView(jTextArea1);
+        MessageTxt.setColumns(20);
+        MessageTxt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        MessageTxt.setLineWrap(true);
+        MessageTxt.setRows(1);
+        MessageTxt.setTabSize(4);
+        MessageTxt.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 0, 0, 0));
+        MessageTxt.setCaretColor(new java.awt.Color(0, 200, 83));
+        MessageTxt.setMaximumSize(new java.awt.Dimension(232, 40));
+        MessageTxt.setSelectionColor(new java.awt.Color(0, 200, 83));
+        jScrollPane1.setViewportView(MessageTxt);
 
         javax.swing.GroupLayout MessagePanelLayout = new javax.swing.GroupLayout(MessagePanel);
         MessagePanel.setLayout(MessagePanelLayout);
@@ -337,6 +386,7 @@ public class MainFrame extends javax.swing.JFrame {
         ChatScrollPane.setPreferredSize(new java.awt.Dimension(672, 627));
 
         ChatPanel.setBackground(new java.awt.Color(21, 21, 21));
+        ChatPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         ChatPanel.setLayout(new javax.swing.BoxLayout(ChatPanel, javax.swing.BoxLayout.Y_AXIS));
         ChatScrollPane.setViewportView(ChatPanel);
 
@@ -484,6 +534,11 @@ public class MainFrame extends javax.swing.JFrame {
     private void ContactsIconMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ContactsIconMouseExited
         setBackground(Color.BLACK);
     }//GEN-LAST:event_ContactsIconMouseExited
+
+    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+        sendCurrentMessage();
+        ChatScrollPane.getVerticalScrollBar().setValue(ChatScrollPane.getVerticalScrollBar().getMaximum());
+    }//GEN-LAST:event_jLabel1MouseClicked
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Background;
@@ -500,6 +555,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel Logo;
     private javax.swing.JPanel MainContent;
     private javax.swing.JPanel MessagePanel;
+    private javax.swing.JTextArea MessageTxt;
     private javax.swing.JPanel NavigationPanel;
     private javax.swing.JPanel RightPanel;
     private javax.swing.JPanel ScrollPanePanel;
@@ -509,7 +565,6 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblHeader;
     // End of variables declaration//GEN-END:variables
 }

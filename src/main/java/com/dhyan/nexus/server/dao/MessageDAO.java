@@ -89,4 +89,21 @@ public class MessageDAO extends DAO {
                            .messageId(rs.getInt("messageId"))
                            .build();
     }
+    
+    public List<Message> getPendingMessages(int receiverId) throws SQLException {
+        String sql = "SELECT * FROM messages WHERE reseciverId = ? AND status = ? ORDER BY timestamp";
+        
+        List<Message> list = new ArrayList<>();
+        try(PreparedStatement ps = conn().prepareStatement(sql)) {
+            ps.setInt(1, receiverId);
+            ps.setString(2, MessageStatus.PENDING.name());
+            
+            try(ResultSet rs = ps.executeQuery()) {
+                while(rs.next()){
+                    list.add(mapMessage(rs));
+                }
+            }
+        }
+        return new ArrayList<>();
+    }
 }

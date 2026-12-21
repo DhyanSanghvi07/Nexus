@@ -14,13 +14,15 @@ import java.time.LocalDateTime;
  */
 public class MessagePacket extends Packet {
     private final int messageId;
-    private final String receiverUserName;
+    private final String senderUsername;
+    private final String receiverUsername;
     private final String body;
 
-    public MessagePacket(int messageId, String receiverUserName, String body, int packetId, LocalDateTime timestamp) {
+    public MessagePacket(int messageId, String senderUsername, String receiverUsername, String body, int packetId, LocalDateTime timestamp) {
         super(PacketType.MESSAGE, packetId, timestamp);
         this.messageId = messageId;
-        this.receiverUserName = receiverUserName;
+        this.senderUsername = senderUsername;
+        this.receiverUsername = receiverUsername;
         this.body = body;
     }
 
@@ -28,8 +30,12 @@ public class MessagePacket extends Packet {
         return messageId;
     }
 
-    public String getReceiverUserName() {
-        return receiverUserName;
+    public String getSenderUsername() {
+        return senderUsername;
+    }
+
+    public String getReceiverUsername() {
+        return receiverUsername;
     }
 
     public String getBody() {

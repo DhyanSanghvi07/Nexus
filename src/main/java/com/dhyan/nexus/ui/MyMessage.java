@@ -4,6 +4,10 @@
  */
 package com.dhyan.nexus.ui;
 
+import java.awt.Dimension;
+import java.awt.FontMetrics;
+import java.awt.Graphics2D;
+
 /**
  *
  * @author Admin
@@ -12,11 +16,48 @@ public class MyMessage extends javax.swing.JPanel {
 
     /**
      * Creates new form OtherMessage
+     * @param message
      */
-    public MyMessage() {
+    public MyMessage(String message) {
         initComponents();
+        setOpaque(false);
+        setSizeProperly(message);
     }
 
+    private void setSizeProperly(String message){
+        MyMessageText.setText(message);
+        int maxWidth = 300;
+        int horizontalPadding = 24;
+        int verticalPadding = 16;
+        FontMetrics fm = MyMessageText.getFontMetrics(MyMessageText.getFont());
+        int textWidth = 0;
+//        separates every new line
+        for (String line : message.split("\n", -1)) {
+            textWidth = Math.max(textWidth, fm.stringWidth(line));
+        }
+        int bubbleWidth = Math.min(textWidth + horizontalPadding, maxWidth);
+        bubbleWidth = Math.max(bubbleWidth, 50);
+        int availableTextWidth = bubbleWidth - horizontalPadding;
+        MyMessageText.setSize(availableTextWidth, Short.MAX_VALUE);
+        javax.swing.text.View view = MyMessageText.getUI().getRootView(MyMessageText);
+        view.setSize(availableTextWidth, 0);
+        int textHeight = (int) Math.ceil(view.getPreferredSpan(javax.swing.text.View.Y_AXIS));
+        int bubbleHeight = textHeight + verticalPadding;
+        setPreferredSize(new Dimension(bubbleWidth, bubbleHeight));
+        setMinimumSize(new Dimension(bubbleWidth, bubbleHeight));
+        setMaximumSize(new Dimension(bubbleWidth, bubbleHeight));
+    }
+    
+    @Override
+    protected void paintComponent(java.awt.Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.setColor(getBackground());
+        int w = getWidth();
+        int h = getHeight();
+        g2d.fillRoundRect(0, 0, w, h, 20, 20);
+        g2d.dispose();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -26,32 +67,32 @@ public class MyMessage extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
+        MyMessageText = new javax.swing.JTextArea();
 
         setBackground(new java.awt.Color(0, 138, 83));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
         setForeground(new java.awt.Color(255, 255, 255));
-        setMinimumSize(new java.awt.Dimension(100, 20));
-        setPreferredSize(new java.awt.Dimension(0, 0));
+        setMaximumSize(new java.awt.Dimension(300, 32767));
+        setMinimumSize(new java.awt.Dimension(1, 2));
+        setName(""); // NOI18N
+        setPreferredSize(new java.awt.Dimension(150, 40));
+        setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Sample Text");
-        jLabel1.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 20, Short.MAX_VALUE)
-        );
+        MyMessageText.setEditable(false);
+        MyMessageText.setBackground(new java.awt.Color(0, 138, 83));
+        MyMessageText.setColumns(15);
+        MyMessageText.setForeground(new java.awt.Color(255, 255, 255));
+        MyMessageText.setLineWrap(true);
+        MyMessageText.setRows(1);
+        MyMessageText.setTabSize(4);
+        MyMessageText.setWrapStyleWord(true);
+        MyMessageText.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        MyMessageText.setOpaque(false);
+        add(MyMessageText, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JTextArea MyMessageText;
     // End of variables declaration//GEN-END:variables
 }

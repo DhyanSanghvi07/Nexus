@@ -10,13 +10,21 @@ import com.dhyan.nexus.client.model.ClientContact;
  * @author Admin
  */
 public class ContactPanel extends javax.swing.JPanel {
-
+    private final MainFrame mainFrame;
+    private final ClientContact clientContact;
     /**
      * Creates new form ContactPanel
+     * @param mainFrame
+     * @param contact
      */
-    public ContactPanel(ClientContact contact) {
+    public ContactPanel(MainFrame mainFrame, ClientContact contact) {
         initComponents();
-        
+        this.mainFrame = mainFrame;
+        this.clientContact = contact;
+        initializeComponent(contact);
+    }
+    
+    private void initializeComponent(ClientContact contact){
         Namelbl.setText(contact.getUsername());
         if(contact.isOnline())
             DateTimelbl.setText("Online");
@@ -41,8 +49,14 @@ public class ContactPanel extends javax.swing.JPanel {
 
         setBackground(new java.awt.Color(0, 0, 0));
         setForeground(new java.awt.Color(255, 255, 255));
+        setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         setMaximumSize(new java.awt.Dimension(380, 52));
         setMinimumSize(new java.awt.Dimension(380, 52));
+        addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                formMouseClicked(evt);
+            }
+        });
 
         Namelbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Namelbl.setForeground(new java.awt.Color(255, 255, 255));
@@ -81,6 +95,10 @@ public class ContactPanel extends javax.swing.JPanel {
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void formMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseClicked
+        mainFrame.openConversation(clientContact);
+    }//GEN-LAST:event_formMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -92,7 +92,8 @@ public class XMLParser {
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
                                                 + "<messageId>(.*?)</messageId>\\s*"
-                                                + "<receiverUserName>(.*?)</receiverUserName>\\s*"
+                                                + "<senderUserame>(.*?)</senderUserame>\\s*"
+                                                + "<receiverUsername>(.*?)</receiverUsername>\\s*"
                                                 + "<body>(.*?)</body>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
@@ -217,7 +218,7 @@ public class XMLParser {
             case PacketType.LOGOUT:
                 return new LogoutPacket(packetId, timestamp);
             case PacketType.MESSAGE:
-                return new MessagePacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), packetId, timestamp);
+                return new MessagePacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), packetId, timestamp);
             case PacketType.MESSAGE_STATUS:
                 return new MessageStatusPacket(Integer.parseInt(matcher.group(4)), MessageStatus.valueOf(matcher.group(5)), packetId, timestamp);
             case PacketType.USER_INFO:

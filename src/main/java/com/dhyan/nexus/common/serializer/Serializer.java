@@ -13,7 +13,9 @@ import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
+import com.dhyan.nexus.common.packets.contacts.AddContactDeclinePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactAddedPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
@@ -91,10 +93,14 @@ public class Serializer {
                 return getTypingDetails((TypingPacket) packet);
             case PacketType.ADD_CONTACT_ACCEPT:
                 return getAddContactAcceptDetails((AddContactAcceptPacket) packet);
+            case PacketType.ADD_CONTACT_DECLINE:
+                return getAddContactDeclineDetails((AddContactDeclinePacket) packet);
             case PacketType.ADD_CONTACT_REQUEST:
                 return getAddContactRequestDetails((AddContactRequestPacket) packet);
             case PacketType.CONTACT_REQUEST_RECEIVED_PACKET:
                 return getContactRequestReceivedDetailes((ContactRequestReceivedPacket) packet);
+            case PacketType.CONTACT_ADDED:
+                return getContactAddedDetails((ContactAddedPacket) packet);
             case PacketType.ERROR:
                 return getErrorDetails((ErrorPacket) packet);
             default:
@@ -143,7 +149,7 @@ public class Serializer {
                 + packet.getReceiverUsername()
                 + "</receiverUsername>"
                 + "<body>"
-                + packet.getBody()
+                + packet.getBody().replace("\r", "").replace("\n", "\\n")
                 + "</body>";
     }
     private static String getMessageStatusDetails(MessageStatusPacket packet) {
@@ -197,6 +203,11 @@ public class Serializer {
                 + packet.getUserId()
                 + "</userId>";
     }
+    private static String getAddContactDeclineDetails(AddContactDeclinePacket packet) {
+        return "<userId>"
+                + packet.getUserId()
+                + "</userId>";
+    }
     private static String getAddContactRequestDetails(AddContactRequestPacket packet) {
         return "<username>"
                 + packet.getUsername()
@@ -215,6 +226,20 @@ public class Serializer {
                 + "<requesterProfilePic>"
                 + packet.getRequesterProfilePic()
                 + "</requesterProfilePic>";
+    }
+    private static String getContactAddedDetails(ContactAddedPacket packet) {
+        return "<userId>"
+                + packet.getUserId()
+                + "</userId>"
+                + "<username>"
+                + packet.getUsername()
+                + "</username>"
+                + "<bio>"
+                + packet.getBio()
+                + "</bio>"
+                + "<profilePic>"
+                + packet.getProfilePic()
+                + "</profilePic>";
     }
     private static String getErrorDetails(ErrorPacket packet) {
         return "<code>"

@@ -14,6 +14,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.event.KeyEvent;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -60,12 +61,8 @@ public class MainFrame extends javax.swing.JFrame {
     }
     
     public void addPendingContactRequest(ContactRequest request) {
-        contactsNavigationPanel.addPendingRequests(List.of(request));
+        contactsNavigationPanel.addPendingRequests(this.client.getPendingRequests());
     }
-    
-//    public loadUserMessages(String ){
-//        
-//    }
     
     private void addOtherMessage(String body) {
         OtherMessage message = new OtherMessage(body);
@@ -138,6 +135,14 @@ public class MainFrame extends javax.swing.JFrame {
         ScrollPanePanel.revalidate();
         ScrollPanePanel.repaint();
     }
+    
+    public void reRenderChatPanels() {
+        ChatIconSep.setForeground(PRIMARY);
+        SettingsIconSep.setForeground(Color.BLACK);
+        ContactsSep.setForeground(Color.BLACK);
+        initializeChatScrollPane();
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -378,6 +383,11 @@ public class MainFrame extends javax.swing.JFrame {
         MessageTxt.setCaretColor(new java.awt.Color(0, 200, 83));
         MessageTxt.setMaximumSize(new java.awt.Dimension(232, 40));
         MessageTxt.setSelectionColor(new java.awt.Color(0, 200, 83));
+        MessageTxt.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                MessageTxtKeyPressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(MessageTxt);
 
         javax.swing.GroupLayout MessagePanelLayout = new javax.swing.GroupLayout(MessagePanel);
@@ -574,6 +584,17 @@ public class MainFrame extends javax.swing.JFrame {
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         sendCurrentMessage();
     }//GEN-LAST:event_jLabel1MouseClicked
+
+    private void MessageTxtKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MessageTxtKeyPressed
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            if(evt.isShiftDown()) {
+                MessageTxt.insert("\n", MessageTxt.getCaretPosition());
+            }else {
+                evt.consume();
+                sendCurrentMessage();
+            }
+        }
+    }//GEN-LAST:event_MessageTxtKeyPressed
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Background;

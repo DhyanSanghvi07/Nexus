@@ -3,7 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.dhyan.nexus.ui;
+import com.dhyan.nexus.client.Client;
+import com.dhyan.nexus.client.model.ContactRequest;
+import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
+import com.dhyan.nexus.common.packets.contacts.AddContactDeclinePacket;
 import java.awt.Color;
+import java.awt.Container;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -11,15 +17,28 @@ import java.awt.Color;
  */
 public class PendingContactRequestPanel extends javax.swing.JPanel {
     private static final Color PRIMARY = new Color(0, 200, 83);
+    private final Client client;
+    private final ContactRequest request;
     /**
      * Creates new form ContactPanel
      * @param username
      */
-    public PendingContactRequestPanel(String username) {
+    public PendingContactRequestPanel(Client client, ContactRequest request) {
         initComponents();
-        Namelbl.setText(username);
+        this.client = client;
+        this.request = request;
+        Namelbl.setText(request.getRequesterUsername());
     }
     
+    private void removeSelf(){
+        client.removePendingRequest(request);
+        Container parent = this.getParent();
+        if(parent != null){
+            parent.remove(this);
+            parent.revalidate();
+            parent.repaint();
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -131,8 +150,8 @@ public class PendingContactRequestPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void NoBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NoBtnMouseClicked
-        System.out.println("Declined");
-        // just remove this.
+        client.sendPacket(new AddContactDeclinePacket(request.getRequesterId(), 0, LocalDateTime.now()));
+        removeSelf();
     }//GEN-LAST:event_NoBtnMouseClicked
 
     private void NoBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NoBtnMouseEntered
@@ -146,8 +165,8 @@ public class PendingContactRequestPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_NoBtnMouseExited
 
     private void YesBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_YesBtnMouseClicked
-        System.out.println("Accepted");
-        // Add to contacts
+        client.sendPacket(new AddContactAcceptPacket(request.getRequesterId(), 0, LocalDateTime.now()));
+        removeSelf();
     }//GEN-LAST:event_YesBtnMouseClicked
 
     private void YesBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_YesBtnMouseEntered

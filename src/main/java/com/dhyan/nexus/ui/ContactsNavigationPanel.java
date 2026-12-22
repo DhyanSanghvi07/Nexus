@@ -11,6 +11,7 @@ import com.dhyan.nexus.util.ValidationUtil;
 import java.awt.Color;
 import java.time.LocalDateTime;
 import java.util.List;
+import javax.swing.Timer;
 
 /**
  *
@@ -20,6 +21,7 @@ public class ContactsNavigationPanel extends javax.swing.JPanel {
     private static final Color PRIMARY = new Color(0, 200, 83);
     private static final Color SOFT_GREY = new Color(80, 80, 80);
     private Client client;
+    private Timer errorTimer;
     /**
      * Creates new form ContactsNavigationPanel
      */
@@ -36,11 +38,11 @@ public class ContactsNavigationPanel extends javax.swing.JPanel {
         String userName = AddFrndtxt.getText().trim();
         
         if(userName.equals("") || userName.equals("Enter Username")) {
-            lblAddFrndError.setText("Please enter the username before submitting!");
+            showAddFrndErrorMessage("Please enter the username before submitting!");
             return;
         }
         if(!ValidationUtil.isLongEnough(userName, 2)) {
-            lblAddFrndError.setText("Username should be greater than 1 character!");
+            showAddFrndErrorMessage("Username should be greater than 1 character!");
             return;
         }
         
@@ -48,9 +50,19 @@ public class ContactsNavigationPanel extends javax.swing.JPanel {
         AddFrndtxt.setText("");
     }
     
+    public void showAddFrndErrorMessage(String message) {
+        lblAddFrndError.setText(message);
+        if (errorTimer == null) {
+            errorTimer = new Timer(2000, e -> lblAddFrndError.setText(""));
+            errorTimer.setRepeats(false);
+        }
+        errorTimer.restart();
+    }
+    
     public void addPendingRequests(List<ContactRequest> requests){
+        PendingRequestScrollPanePanel.removeAll();
         for(ContactRequest request: requests){
-            PendingRequestScrollPanePanel.add(new PendingContactRequestPanel(request.getRequesterUsername()));
+            PendingRequestScrollPanePanel.add(new PendingContactRequestPanel(client, request));
         }
         PendingRequestScrollPanePanel.revalidate();
         PendingRequestScrollPanePanel.repaint();

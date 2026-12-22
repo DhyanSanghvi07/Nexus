@@ -13,7 +13,9 @@ import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
+import com.dhyan.nexus.common.packets.contacts.AddContactDeclinePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactAddedPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
@@ -71,6 +73,9 @@ public class ServerPacketHandler {
             case PacketType.ADD_CONTACT_ACCEPT:
                 handleAddContactAccept((AddContactAcceptPacket) packet, clientHandler, registry);
                 break;
+            case PacketType.ADD_CONTACT_DECLINE:
+                handleAddContactDecline((AddContactDeclinePacket) packet, clientHandler, registry);
+                break;
             case PacketType.ERROR:
                 handleError((ErrorPacket) packet, clientHandler, registry);
                 break;
@@ -98,6 +103,21 @@ public class ServerPacketHandler {
                 clientHandler.setUserName(userName);
                 registry.add(userName, clientHandler);
                 clientHandler.send(new LoginResponsePacket(0, LocalDateTime.now(), userInfo));
+                
+                List<Contact> contacts = contactDAO.getContacts(user.getId());
+                for (Contact contact : contacts) {
+                    int otherId = (contact.getRequesterId() == user.getId()) ? contact.getRecipientId() : contact.getRequesterId();
+                    User other = userDAO.findById(otherId);
+                    if (other != null)
+                        clientHandler.send(new ContactAddedPacket(other.getId(), other.getUserName(), other.getBio(), other.getProfilePic(), 0, LocalDateTime.now()));
+                }
+                
+                List<Contact> pendingRequests = contactDAO.getPendingRequests(user.getId());
+                for (Contact c : pendingRequests) {
+                    User requester = userDAO.findById(c.getRequesterId());
+                    if (requester != null)
+                        clientHandler.send(new ContactRequestReceivedPacket(requester.getId(), user.getId(), requester.getUserName(), requester.getProfilePic(), 0, LocalDateTime.now()));
+                }
             } else {
                 clientHandler.send(new ErrorPacket(401, "Invalid Credentials", 0, LocalDateTime.now()));
                 System.out.println("Failed!!");
@@ -208,6 +228,10 @@ public class ServerPacketHandler {
                 clientHandler.send(new ErrorPacket(420, "Unable to identify sender", 0, LocalDateTime.now()));
                 return;
             }
+            if (contactDAO.isAlreadyAContact(senderUser.getId(), receiverUser.getId())) {
+                clientHandler.send(new ErrorPacket(410, "They are already a friend!", 0, LocalDateTime.now()));
+                return;
+            }
             Contact contact = contactDAO.sendRequest(senderUser.getId(), receiverUser.getId());
             if(contact == null) {
                 clientHandler.send(new ErrorPacket(407, "Contact request already exists", 0, LocalDateTime.now()));
@@ -223,7 +247,35 @@ public class ServerPacketHandler {
         }
     }
     private static void handleAddContactAccept(AddContactAcceptPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
-        System.out.println("Received AddContactAcceptPacket packet");
+        try {
+            User recipient = userDAO.findByUsername(clientHandler.getUserName());
+            User requester = userDAO.findById(packet.getUserId());
+            if(recipient == null || requester == null) {
+                clientHandler.send(new ErrorPacket(406, "User not found", 0, LocalDateTime.now()));
+                return;
+            }
+            boolean accepted = contactDAO.acceptRequest(requester.getId(), recipient.getId());
+            if (!accepted) {
+                clientHandler.send(new ErrorPacket(408, "No pending contact request found", 0, LocalDateTime.now()));
+                return;
+            }
+            clientHandler.send(new ContactAddedPacket(requester.getId(), requester.getUserName(), requester.getBio(), requester.getProfilePic(), 0, LocalDateTime.now()));
+            ClientHandler requesterClientHandler = registry.get(requester.getUserName());
+            if(requesterClientHandler != null)
+                requesterClientHandler.send(new ContactAddedPacket(recipient.getId(), recipient.getUserName(), recipient.getBio(), recipient.getProfilePic(), 0, LocalDateTime.now()));
+        } catch(SQLException e) {
+          clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
+        }
+    }
+    private static void handleAddContactDecline(AddContactDeclinePacket packet, ClientHandler clientHandler, ClientRegistry registry) {
+        try {
+            User recipient = userDAO.findByUsername(clientHandler.getUserName());
+            if(recipient != null){
+                contactDAO.declineRequestByUser(packet.getUserId(), recipient.getId());
+            }
+        } catch(SQLException e){
+            clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
+        }
     }
     private static void handleError(ErrorPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
         System.out.println("Received ErrorPacket packet");

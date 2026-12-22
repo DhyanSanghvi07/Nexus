@@ -15,7 +15,9 @@ import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
+import com.dhyan.nexus.common.packets.contacts.AddContactDeclinePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactAddedPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
@@ -153,6 +155,14 @@ public class XMLParser {
                                                 + "<userId>(.*?)</userId>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
+        put(PacketType.ADD_CONTACT_DECLINE, "<packet>\\s*"
+                                            + "<type>(.*?)</type>\\s*"
+                                            + "<packetId>(.*?)</packetId>\\s*"
+                                            + "<timestamp>(.*?)</timestamp>\\s*"
+                                            + "<payload>\\s*"
+                                                + "<userId>(.*?)</userId>\\s*"
+                                            + "</payload>\\s*"
+                                    + "</packet>");
         put(PacketType.ADD_CONTACT_REQUEST, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
                                             + "<packetId>(.*?)</packetId>\\s*"
@@ -171,6 +181,17 @@ public class XMLParser {
                                                 + "<requesterUsername>(.*?)</requesterUsername>\\s*"
                                                 + "<requesterProfilePic>(.*?)</requesterProfilePic>\\s*"
                                             + "</payload>\\s*"
+                                    + "</packet>");
+        put(PacketType.CONTACT_ADDED, "<packet>\\s*"
+                                    + "<type>(.*?)</type>\\s*"
+                                    + "<packetId>(.*?)</packetId>\\s*"
+                                    + "<timestamp>(.*?)</timestamp>\\s*"
+                                    + "<payload>\\s*"
+                                        + "<userId>(.*?)</userId>\\s*"
+                                        + "<username>(.*?)</username>\\s*"
+                                        + "<bio>(.*?)</bio>\\s*"
+                                        + "<profilePic>(.*?)</profilePic>\\s*"
+                                    + "</payload>\\s*"
                                     + "</packet>");
         put(PacketType.ERROR, "<packet>\\s*"
                                             + "<type>(.*?)</type>\\s*"
@@ -227,7 +248,7 @@ public class XMLParser {
             case PacketType.LOGOUT:
                 return new LogoutPacket(packetId, timestamp);
             case PacketType.MESSAGE:
-                return new MessagePacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), packetId, timestamp);
+                return new MessagePacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).replace("\\n", "\n"), packetId, timestamp);
             case PacketType.MESSAGE_STATUS:
                 return new MessageStatusPacket(Integer.parseInt(matcher.group(4)), MessageStatus.valueOf(matcher.group(5)), packetId, timestamp);
             case PacketType.GET_CONVERSATION:
@@ -242,10 +263,14 @@ public class XMLParser {
                 return new TypingPacket(Integer.parseInt(matcher.group(4)), packetId, timestamp);
             case PacketType.ADD_CONTACT_ACCEPT:
                 return new AddContactAcceptPacket(Integer.parseInt(matcher.group(4)), packetId, timestamp);
+            case PacketType.ADD_CONTACT_DECLINE:
+                return new AddContactDeclinePacket(Integer.parseInt(matcher.group(4)), packetId, timestamp);
             case PacketType.ADD_CONTACT_REQUEST:
                 return new AddContactRequestPacket(matcher.group(4), packetId, timestamp);
             case PacketType.CONTACT_REQUEST_RECEIVED_PACKET:
                 return new ContactRequestReceivedPacket(Integer.parseInt(matcher.group(4)), Integer.parseInt(matcher.group(5)), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp);
+            case PacketType.CONTACT_ADDED:
+                return new ContactAddedPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7).getBytes(), packetId, timestamp);
             case PacketType.ERROR:
                 return new ErrorPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), packetId, timestamp);
             default:

@@ -16,7 +16,9 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\RegisterPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\auth\RegisterResponsePacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\AddContactAcceptPacket.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\AddContactDeclinePacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\AddContactRequestPacket.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\ContactAddedPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\contacts\ContactRequestReceivedPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\ErrorPacket.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\packets\messages\GetConversationPacket.java
@@ -31,6 +33,7 @@ D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\common\
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\Nexus.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\ClientHandler.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\ClientRegistry.java
+D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\ClearDB.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\ContactDAO.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\DAO.java
 D:\Documents\StudyLink\Advanced Java\Nexus\src\main\java\com\dhyan\nexus\server\dao\MessageDAO.java

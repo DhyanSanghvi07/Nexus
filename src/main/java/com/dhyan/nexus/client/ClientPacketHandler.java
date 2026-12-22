@@ -4,6 +4,7 @@
  */
 package com.dhyan.nexus.client;
 
+import com.dhyan.nexus.client.model.ClientContact;
 import com.dhyan.nexus.client.model.ContactRequest;
 import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.ErrorPacket;
@@ -12,6 +13,7 @@ import com.dhyan.nexus.common.packets.auth.LoginResponsePacket;
 import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
+import com.dhyan.nexus.common.packets.contacts.ContactAddedPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
@@ -57,6 +59,9 @@ public class ClientPacketHandler {
             case PacketType.CONTACT_REQUEST_RECEIVED_PACKET:
                 handleContactRequestReceivedPacket((ContactRequestReceivedPacket) packet, client);
                 break;
+            case PacketType.CONTACT_ADDED:
+                handleContactAdded((ContactAddedPacket) packet, client);
+                break;
             case PacketType.ERROR:
                 handleError((ErrorPacket) packet, client);
                 break;
@@ -91,6 +96,10 @@ public class ClientPacketHandler {
         client.addPendingContactRequest(new ContactRequest(packet.getRequesterId(), packet.getRecipientId(), packet.getRequesterUsername(), packet.getRequesterProfilePic()));
     }
     private static void handleAddContactAccept(AddContactAcceptPacket packet, Client client) {}
+    private static void handleContactAdded(ContactAddedPacket packet, Client client) {
+        ClientContact contact = new ClientContact.Builder(packet.getUserId(), packet.getUsername()).bio(packet.getBio()).profilePic(packet.getProfilePic()).online(true).build();
+        client.addContact(contact);
+    }
     private static void handleError(ErrorPacket packet, Client client) {
         System.out.println("--------------------------------------------------");
         String packetMessage = packet.getMessage();
@@ -107,6 +116,7 @@ public class ClientPacketHandler {
             case 406:
             case 407:
             case 408:
+            case 410:
                 client.displayAddFriendError(packetMessage);
                 break;
             case 409:

@@ -75,8 +75,8 @@ public class User {
         this.pendingRequests.add(request);
     }
     
-    public void removePendingRequest(int userId) {
-        this.pendingRequests.removeIf((request) -> request.getRequesterId() == userId);
+    public void removePendingRequest(ContactRequest req) {
+        this.pendingRequests.removeIf((request) -> request.getRequesterId() == req.getRequesterId());
     }
     
     @Override

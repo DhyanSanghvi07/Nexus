@@ -39,16 +39,25 @@ public class ContactDAO extends DAO {
         return null;
     }
 
-    public boolean acceptRequest(int contactId) throws SQLException {
-        String sql = "UPDATE contacts SET status = ? WHERE contactId = ? AND status = ?;";
-        
+    public boolean acceptRequest(int requesterId, int recipientId) throws SQLException {
+        String sql = "UPDATE contacts SET status = ? WHERE requesterId = ? AND recipientId = ? AND status = ?;";
         try(PreparedStatement ps = conn().prepareStatement(sql)) {
             ps.setString(1, ContactStatus.ACCEPTED.name());
-            ps.setInt(2, contactId);
-            ps.setString(3, ContactStatus.PENDING.name());
-            if (ps.executeUpdate() == 1) return true;
+            ps.setInt(2, requesterId);
+            ps.setInt(3, recipientId);
+            ps.setString(4, ContactStatus.PENDING.name());
+            return ps.executeUpdate() == 1;
         }
-        return false;
+    }
+    
+    public boolean declineRequestByUser(int requesterId, int recipientId) throws SQLException {
+        String sql = "DELETE FROM contacts where requesterId = ? AND recipientId = ? AND status = ?;";
+        try(PreparedStatement ps = conn().prepareStatement(sql)){
+            ps.setInt(1, requesterId);
+            ps.setInt(2, recipientId);
+            ps.setString(3, ContactStatus.PENDING.name());
+            return ps.executeUpdate() == 1;
+        }
     }
 
     public Contact findById(int contactId) throws SQLException {
@@ -105,6 +114,20 @@ public class ContactDAO extends DAO {
             if(ps.executeUpdate() == 1) return true;
         }
         return false;
+    }
+    
+    public boolean isAlreadyAContact(int requesterId, int receiverId) throws SQLException{
+        String sql = "SELECT COUNT(*) FROM contacts WHERE ((requesterId = ? AND recipientId = ?) OR (requesterId = ? AND recipientId = ?)) AND status = ?;";
+        try (PreparedStatement ps = conn().prepareStatement(sql)) {
+            ps.setInt(1, requesterId);
+            ps.setInt(2, receiverId);
+            ps.setInt(3, receiverId);
+            ps.setInt(4, requesterId);
+            ps.setString(5, ContactStatus.ACCEPTED.name());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        }
     }
     
     private Contact mapContact(ResultSet rs) throws SQLException {

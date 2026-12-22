@@ -13,7 +13,6 @@ import com.dhyan.nexus.ui.MainFrame;
 import java.io.IOException;
 import java.net.Socket;
 import com.dhyan.nexus.client.model.User;
-import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.ui.Register;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,12 +32,7 @@ public class Client {
     private Register registerFrame;
     private MainFrame mainFrame;
     private User user;
-    private List<ClientContact> dummy = new ArrayList<>(List.of(new ClientContact.Builder(1, "Dhyan").online(true).bio("Yellow").build(),
-        new ClientContact.Builder(2, "Krishil").online(true).bio("Sleeping").build(),
-        new ClientContact.Builder(3, "Falu").bio("Travelling").online(true).build(),
-        new ClientContact.Builder(4, "Dharmesh").bio("Working!!").online(false).build()
-    ));
-            
+    
     public void connect() {
         try {
             socket = new Socket(HOST, PORT_NO);
@@ -108,8 +102,23 @@ public class Client {
     
     // Contacts
     public List<ClientContact> getContacts() {
-        user.setContacts(dummy);
         return new ArrayList<>(user.getContacts());
+    }
+    
+    public void addContact(ClientContact contact){
+        if(user == null || contact == null)
+            return;
+        boolean exists = user.getContacts().stream().anyMatch(con -> con.getUserId() == contact.getUserId());
+        if(!exists){
+            user.addContact(contact);
+            mainFrame.reRenderChatPanels();
+        }
+    }
+    
+    public void removePendingRequest(ContactRequest request) {
+        if (user != null && request != null) {
+            user.removePendingRequest(request);
+        }
     }
     
     public List<ContactRequest> getPendingRequests() {

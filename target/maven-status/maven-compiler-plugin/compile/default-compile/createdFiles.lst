@@ -1,3 +1,4 @@
+com\dhyan\nexus\common\packets\contacts\ContactAddedPacket.class
 com\dhyan\nexus\ui\MainFrame$3.class
 com\dhyan\nexus\common\packets\user\UserInfoPacket.class
 com\dhyan\nexus\ui\Register.class
@@ -11,18 +12,17 @@ com\dhyan\nexus\client\model\User.class
 com\dhyan\nexus\ui\Register$1.class
 com\dhyan\nexus\ui\Login$5.class
 com\dhyan\nexus\server\ServerPacketHandler$1.class
-com\dhyan\nexus\common\parser\XMLParser$1.class
 com\dhyan\nexus\ui\MainFrame$6.class
 com\dhyan\nexus\ui\MainFrame.class
 com\dhyan\nexus\common\packets\auth\RegisterResponsePacket.class
 com\dhyan\nexus\ui\MainFrame$4.class
 com\dhyan\nexus\Nexus.class
+com\dhyan\nexus\server\dao\ClearDB.class
 com\dhyan\nexus\client\model\ClientContact.class
 com\dhyan\nexus\client\ClientPacketHandler$1.class
 com\dhyan\nexus\common\packets\messages\TypingPacket.class
 com\dhyan\nexus\ui\Register$4.class
 com\dhyan\nexus\client\ClientWriter.class
-com\dhyan\nexus\common\parser\XMLParser.class
 com\dhyan\nexus\server\Server.class
 com\dhyan\nexus\ui\Login$2.class
 com\dhyan\nexus\common\serializer\Serializer$1.class
@@ -37,6 +37,7 @@ com\dhyan\nexus\common\packets\Packet.class
 com\dhyan\nexus\ui\Register$3.class
 com\dhyan\nexus\server\dao\MessageDAO.class
 com\dhyan\nexus\common\enums\PacketType.class
+com\dhyan\nexus\common\packets\contacts\AddContactDeclinePacket.class
 com\dhyan\nexus\server\ClientHandler.class
 com\dhyan\nexus\server\model\Message.class
 com\dhyan\nexus\server\model\User$Builder.class

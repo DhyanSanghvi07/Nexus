@@ -46,6 +46,9 @@ public class ServerPacketHandler {
             case PacketType.REGISTER:
                 handleRegister((RegisterPacket) packet, clientHandler, registry);
                 break;
+            case PacketType.LOGOUT:
+                handleLogout(clientHandler, registry);
+                break;
             case PacketType.MESSAGE:
                 handleMessage((MessagePacket) packet, clientHandler, registry);
                 break;
@@ -130,6 +133,21 @@ public class ServerPacketHandler {
             }
         } catch (SQLException e) {
             clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
+        }
+    }
+    public static void handleLogout(ClientHandler clientHandler, ClientRegistry registry) {
+        try{
+            String userName = clientHandler.getUserName();
+            if(userName != null){
+                User user = userDAO.findByUsername(userName);
+                if(user != null)
+                    userDAO.updateLastSeen(user.getId(), LocalDateTime.now());
+                registry.remove(userName);
+                clientHandler.setUserName(null);
+                System.out.println(userName + " Logged out!");
+            }
+        } catch(SQLException e){
+            System.out.println("Some Error occured in Logging out!");
         }
     }
     private static void handleMessage(MessagePacket packet, ClientHandler clientHandler, ClientRegistry registry) {

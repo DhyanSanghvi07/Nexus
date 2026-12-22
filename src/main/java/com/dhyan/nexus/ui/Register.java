@@ -5,6 +5,7 @@
 package com.dhyan.nexus.ui;
 
 import com.dhyan.nexus.client.Client;
+import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.common.packets.auth.RegisterPacket;
 import com.dhyan.nexus.util.PasswordUtil;
 import java.awt.Color;
@@ -518,6 +519,10 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_lblHeaderMousePressed
 
     private void BtnCloseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BtnCloseMouseClicked
+        if(client.isConnected()){
+            client.sendPacket(new LogoutPacket(0, LocalDateTime.now()));
+            client.disconnect();
+        }
         System.exit(0);
     }//GEN-LAST:event_BtnCloseMouseClicked
 

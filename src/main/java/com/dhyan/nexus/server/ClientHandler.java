@@ -4,6 +4,7 @@
  */
 package com.dhyan.nexus.server;
 
+import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.Packet;
 import com.dhyan.nexus.common.parser.XMLParser;
 import com.dhyan.nexus.common.serializer.Serializer;
@@ -40,16 +41,19 @@ public class ClientHandler implements Runnable {
             String xml;
             while((xml = in.readLine()) != null) {
                 Packet packet = XMLParser.parse(xml);
+                if (packet.getType() == PacketType.LOGOUT)
+                    break;
                 ServerPacketHandler.handle(packet, this, registry);
             }
-        } catch(IOException e) { 
-            e.printStackTrace();
+        } catch(IOException e) {
+            System.out.println("Client disconnected: " + (userName != null ? userName : "unknown"));
         } finally {
-            try {
-                disconnect();
-            } catch(IOException e) {
-                e.printStackTrace();
-            }
+           ServerPacketHandler.handleLogout(this, registry);
+           try {
+               disconnect();
+           } catch(IOException e) {
+               e.printStackTrace();
+           }
        }
     }
 

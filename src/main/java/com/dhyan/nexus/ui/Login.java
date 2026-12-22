@@ -6,6 +6,7 @@ package com.dhyan.nexus.ui;
 
 import com.dhyan.nexus.client.Client;
 import com.dhyan.nexus.common.packets.auth.LoginPacket;
+import com.dhyan.nexus.common.packets.auth.LogoutPacket;
 import com.dhyan.nexus.util.PasswordUtil;
 import java.awt.Color;
 import com.dhyan.nexus.util.ValidationUtil;
@@ -424,6 +425,10 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnCloseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BtnCloseMouseClicked
+        if(client.isConnected()){
+            client.sendPacket(new LogoutPacket(0, LocalDateTime.now()));
+            client.disconnect();
+        }
         System.exit(0);
     }//GEN-LAST:event_BtnCloseMouseClicked
 

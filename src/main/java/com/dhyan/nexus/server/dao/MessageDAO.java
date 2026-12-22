@@ -91,7 +91,7 @@ public class MessageDAO extends DAO {
     }
     
     public List<Message> getPendingMessages(int receiverId) throws SQLException {
-        String sql = "SELECT * FROM messages WHERE reseciverId = ? AND status = ? ORDER BY timestamp";
+        String sql = "SELECT * FROM messages WHERE receiverId = ? AND status = ? ORDER BY timestamp";
         
         List<Message> list = new ArrayList<>();
         try(PreparedStatement ps = conn().prepareStatement(sql)) {
@@ -104,6 +104,6 @@ public class MessageDAO extends DAO {
                 }
             }
         }
-        return new ArrayList<>();
+        return list;
     }
 }

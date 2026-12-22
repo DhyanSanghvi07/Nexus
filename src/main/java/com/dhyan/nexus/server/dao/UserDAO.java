@@ -36,23 +36,21 @@ public class UserDAO extends DAO{
         return null;
     }
     
-    public User register(String username, String email, String password) throws SQLException {
+    public User register(String username, String email, String passwordHash) throws SQLException {
         if(emailExists(email)) return null;
         if(usernameExists(username)) return null;
         String sql = "INSERT INTO users (username, passwordHash, email) VALUES (?, ?, ?);" ;
         
         try(PreparedStatement ps = conn().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
-            String hash = PasswordUtil.hash(password);
-            
             ps.setString(1, username);
-            ps.setString(2, hash);
+            ps.setString(2, passwordHash);
             ps.setString(3, email);
             
             ps.executeUpdate();
             
             try(ResultSet rs = ps.getGeneratedKeys()) {
                 if(rs.next()) {
-                    return new User.Builder(email, hash, username)
+                    return new User.Builder(email, passwordHash, username)
                             .id(rs.getInt(1))
                             .build();
                 }

@@ -1,4 +1,3 @@
-com\dhyan\nexus\common\packets\contacts\AddContactRequestPacket.class
 com\dhyan\nexus\ui\MainFrame$3.class
 com\dhyan\nexus\common\packets\user\UserInfoPacket.class
 com\dhyan\nexus\ui\Register.class
@@ -32,7 +31,6 @@ com\dhyan\nexus\common\packets\contacts\AddContactAcceptPacket.class
 com\dhyan\nexus\common\packets\user\UserStatusPacket.class
 com\dhyan\nexus\ui\MainFrame$7.class
 com\dhyan\nexus\ui\Register$7.class
-com\dhyan\nexus\common\packets\auth\RegisterPacket.class
 com\dhyan\nexus\ui\Login$3.class
 com\dhyan\nexus\client\Client.class
 com\dhyan\nexus\common\packets\Packet.class

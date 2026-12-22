@@ -7,11 +7,16 @@ package com.dhyan.nexus.ui;
 import com.dhyan.nexus.client.Client;
 import com.dhyan.nexus.client.model.ClientContact;
 import com.dhyan.nexus.client.model.ContactRequest;
+import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
@@ -27,6 +32,7 @@ public class MainFrame extends javax.swing.JFrame {
     private final Client client;
     private final ContactsNavigationPanel contactsNavigationPanel;
     private ClientContact selectedContact = null;
+    private final Map<String, List<MessagePacket>> chatHistory = new HashMap<>();
 
     /**
      * Creates new form MainFrame
@@ -68,6 +74,8 @@ public class MainFrame extends javax.swing.JFrame {
         ChatPanel.add(wrapper);
         ChatPanel.revalidate();
         ChatPanel.repaint();
+        ChatScrollPane.validate();
+        ChatScrollPane.getVerticalScrollBar().setValue(ChatScrollPane.getVerticalScrollBar().getMaximum());
     }
     
     private void addMyMessage(String body) {
@@ -81,26 +89,23 @@ public class MainFrame extends javax.swing.JFrame {
         ChatPanel.add(wrapper);
         ChatPanel.revalidate();
         ChatPanel.repaint();
+        ChatScrollPane.validate();
+        ChatScrollPane.getVerticalScrollBar().setValue(ChatScrollPane.getVerticalScrollBar().getMaximum());
     }
     
     public void openConversation(ClientContact contact) {
         selectedContact = contact;
         ChatPanel.removeAll();
+        List<MessagePacket> messages = chatHistory.getOrDefault(contact.getUsername(), new ArrayList<>());
+        for(MessagePacket message : messages){
+            if(message.getSenderUsername().equals(client.getUsername())){
+                addMyMessage(message.getBody());
+            } else {
+                addOtherMessage(message.getBody());
+            }
+        }
         ChatPanel.revalidate();
         ChatPanel.repaint();
-        addSentMessage("Kem Cho? Tamne kem chee, My name is Dhyan Dharmesh Sanghvi, If your are reading this entire message then i have to inform you that this is a sample message! and you are dum for reading this entire message that i have written becasue i am just testing a condition!");
-        addOtherMessage("Majja ma");
-        addOtherMessage("tame kem?");
-        addSentMessage("First class");
-        ChatScrollPane.getVerticalScrollBar().setValue(ChatScrollPane.getVerticalScrollBar().getMaximum());
-    }
-    
-    public void addSentMessage(String body) {
-        addMyMessage(body);
-    }
-
-    public void addReceivedMessage(String body) {
-        addOtherMessage(body);
     }
     
     private void sendCurrentMessage() {
@@ -108,8 +113,11 @@ public class MainFrame extends javax.swing.JFrame {
         if (selectedContact == null || body.isBlank()) {
             return;
         }
-        // client.sendPacket(new MessagePacket(...));
-        addSentMessage(body);
+        MessagePacket message = new MessagePacket(0, this.client.getUsername(), this.selectedContact.getUsername(), body, 0, LocalDateTime.now());
+        client.sendPacket(message);
+        System.out.println("Sent message to server from sender client");
+        chatHistory.computeIfAbsent(selectedContact.getUsername(), key -> new ArrayList<>()).add(message);
+        addMyMessage(body);
         MessageTxt.setText("");
     }
     
@@ -481,6 +489,16 @@ public class MainFrame extends javax.swing.JFrame {
         ScrollPanePanel.repaint();
     }
     
+    public void onMessageReceived(MessagePacket packet){
+        String sender = packet.getSenderUsername();
+        System.out.println("Received from: [" + sender + "] body: " + packet.getBody());
+        chatHistory.computeIfAbsent(sender, key -> new ArrayList<>()).add(packet);
+        
+        if(selectedContact != null && selectedContact.getUsername().equals(sender)){
+            addOtherMessage(packet.getBody());
+        }
+    }
+    
     private void lblHeaderMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblHeaderMouseDragged
         setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
     }//GEN-LAST:event_lblHeaderMouseDragged
@@ -537,7 +555,6 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         sendCurrentMessage();
-        ChatScrollPane.getVerticalScrollBar().setValue(ChatScrollPane.getVerticalScrollBar().getMaximum());
     }//GEN-LAST:event_jLabel1MouseClicked
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

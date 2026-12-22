@@ -138,9 +138,9 @@ public class Serializer {
                 + "<senderUsername>"
                 + packet.getSenderUsername()
                 + "</senderUsername>"
-                + "<receiverUserName>"
+                + "<receiverUsername>"
                 + packet.getReceiverUsername()
-                + "</receiverUserName>"
+                + "</receiverUsername>"
                 + "<body>"
                 + packet.getBody()
                 + "</body>";

@@ -598,6 +598,7 @@ public class Register extends javax.swing.JFrame {
         if(isValid(email, password, username)) {
             client.sendPacket(new RegisterPacket(email, PasswordUtil.hash(password), username, 0, LocalDateTime.now()));
         }
+        System.out.println("len=" + password.length() + " hash=" + PasswordUtil.hash(password));
     }//GEN-LAST:event_BtnSubmitMouseClicked
     
     private boolean isValid(String email, String password, String username) {

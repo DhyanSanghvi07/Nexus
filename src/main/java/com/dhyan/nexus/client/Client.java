@@ -32,8 +32,8 @@ public class Client {
     private Register registerFrame;
     private MainFrame mainFrame;
     private User user;
-    private List<ClientContact> dummy = new ArrayList<>(List.of(new ClientContact.Builder(1, "Dhyan").bio("Yellow").online(true).build(),
-        new ClientContact.Builder(2, "Unnati").bio("Sleeping").online(false).build(),
+    private List<ClientContact> dummy = new ArrayList<>(List.of(new ClientContact.Builder(1, "Dhyan").online(true).bio("Yellow").build(),
+        new ClientContact.Builder(2, "Krishil").online(true).bio("Sleeping").build(),
         new ClientContact.Builder(3, "Falu").bio("Travelling").online(true).build(),
         new ClientContact.Builder(4, "Dharmesh").bio("Working!!").online(false).build()
     ));
@@ -85,7 +85,6 @@ public class Client {
     }
     
     public void registerSuccessful(UserInfoPacket info) {
-        System.out.println("Here......3");
         this.user = User.parseUser(info);
         this.registerFrame.setVisible(false);
         this.registerFrame.dispose();
@@ -119,5 +118,9 @@ public class Client {
     public void addPendingContactRequest(ContactRequest request){
         user.addPendingRequest(request);
         mainFrame.addPendingContactRequest(request);
+    }
+    
+    public String getUsername(){
+        return this.user.getUserName();
     }
 }

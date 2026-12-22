@@ -4,6 +4,7 @@
  */
 package com.dhyan.nexus.server;
 
+import com.dhyan.nexus.common.enums.MessageStatus;
 import com.dhyan.nexus.common.enums.PacketType;
 import com.dhyan.nexus.common.packets.Packet;
 import com.dhyan.nexus.common.packets.ErrorPacket;
@@ -20,11 +21,14 @@ import com.dhyan.nexus.common.packets.messages.TypingPacket;
 import com.dhyan.nexus.common.packets.user.UserInfoPacket;
 import com.dhyan.nexus.common.packets.user.UserStatusPacket;
 import com.dhyan.nexus.server.dao.ContactDAO;
+import com.dhyan.nexus.server.dao.MessageDAO;
 import com.dhyan.nexus.server.dao.UserDAO;
 import com.dhyan.nexus.server.model.User;
 import com.dhyan.nexus.server.model.Contact;
+import com.dhyan.nexus.server.model.Message;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  *
@@ -33,7 +37,7 @@ import java.time.LocalDateTime;
 public class ServerPacketHandler {
     private static final UserDAO userDAO = new UserDAO();
     private static final ContactDAO contactDAO = new ContactDAO();
-    private static final LocalDateTime now = LocalDateTime.now();
+    private static final MessageDAO messageDAO = new MessageDAO();
     public static void handle(Packet packet, ClientHandler clientHandler, ClientRegistry registry) {
         switch(packet.getType()) {
             case PacketType.LOGIN:
@@ -71,58 +75,86 @@ public class ServerPacketHandler {
         
     private static void handleLogin(LoginPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
         try {
+            System.out.println("Login email=" + packet.getEmail() + " hash=" + packet.getPasswordHash());
             if(!userDAO.emailExists(packet.getEmail())){
-                clientHandler.send(new ErrorPacket(405, "Email not registered, First register!", 0, now));
+                clientHandler.send(new ErrorPacket(405, "Email not registered, First register!", 0, LocalDateTime.now()));
                 return;
             }
             User user = userDAO.login(packet.getEmail(), packet.getPasswordHash());
             if(user != null) {
                 String userName = user.getUserName();
                 if (registry.isOnline(userName)) {
-                    clientHandler.send(new ErrorPacket(401, "You are already logged in on another device", 0, now));
+                    clientHandler.send(new ErrorPacket(401, "You are already logged in on another device", 0, LocalDateTime.now()));
                     return;
                 }
-                UserInfoPacket userInfo = new UserInfoPacket(user.getId(), user.getEmail(), userName, user.getBio(), user.getProfilePic(), 0, now);
+                UserInfoPacket userInfo = new UserInfoPacket(user.getId(), user.getEmail(), userName, user.getBio(), user.getProfilePic(), 0, LocalDateTime.now());
                 clientHandler.setUserName(userName);
                 registry.add(userName, clientHandler);
-                clientHandler.send(new LoginResponsePacket(0, now, userInfo));
+                clientHandler.send(new LoginResponsePacket(0, LocalDateTime.now(), userInfo));
+                List<Message> pendingMessages = messageDAO.getPendingMessages(user.getId());
+                for(Message msg: pendingMessages){
+                    User senderUser = userDAO.findById(msg.getSenderId());
+                    if(senderUser != null) {
+                        clientHandler.send(new MessagePacket(msg.getMessageId(), senderUser.getUserName(), userName, msg.getBody(), 0, msg.getTimestamp()));
+                    }
+                }
             } else {
-                clientHandler.send(new ErrorPacket(401, "Invalid Credentials", 0, now));
+                clientHandler.send(new ErrorPacket(401, "Invalid Credentials", 0, LocalDateTime.now()));
                 System.out.println("Failed!!");
             }
         } catch (SQLException e) {
-            clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, now));
+            clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
         }
     }
     private static void handleRegister(RegisterPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
         try {
-            System.out.println("Here......1");
             if(userDAO.usernameExists(packet.getUsername())) {
-                clientHandler.send(new ErrorPacket(403, "Username Already taken!", 0, now));
+                clientHandler.send(new ErrorPacket(403, "Username Already taken!", 0, LocalDateTime.now()));
                 return;
             }
             
             if(userDAO.emailExists(packet.getEmail())) {
-                clientHandler.send(new ErrorPacket(403, "Email is already registered, please login!", 0, now));
+                clientHandler.send(new ErrorPacket(403, "Email is already registered, please login!", 0, LocalDateTime.now()));
                 return;
             }
             User user = userDAO.register(packet.getUsername(), packet.getEmail(), packet.getPasswordHash());
             if(user != null) {
                 System.out.println(user);
                 String userName = user.getUserName();
-                UserInfoPacket userInfo = new UserInfoPacket(user.getId(), user.getEmail(), userName, user.getBio(), user.getProfilePic(), 0, now);
+                UserInfoPacket userInfo = new UserInfoPacket(user.getId(), user.getEmail(), userName, user.getBio(), user.getProfilePic(), 0, LocalDateTime.now());
                 clientHandler.setUserName(userName);
                 registry.add(userName, clientHandler);
-                clientHandler.send(new RegisterResponsePacket(0, now, userInfo));
+                clientHandler.send(new RegisterResponsePacket(0, LocalDateTime.now(), userInfo));
             } else {
-                clientHandler.send(new ErrorPacket(402, "Unable to Register at the moment!", 0, now));
+                clientHandler.send(new ErrorPacket(402, "Unable to Register at the moment!", 0, LocalDateTime.now()));
             }
         } catch (SQLException e) {
             clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
         }
     }
     private static void handleMessage(MessagePacket packet, ClientHandler clientHandler, ClientRegistry registry) {
-        System.out.println("Received MessagePacket packet");
+        try {
+            System.out.println("In server packet handler");
+            String senderUsername = clientHandler.getUserName();
+            String receiverUsername = packet.getReceiverUsername();
+            if(!userDAO.usernameExists(senderUsername) || !userDAO.usernameExists(receiverUsername)) {
+                clientHandler.send(new ErrorPacket(409, "Some error in the username in the message packet!", 0, LocalDateTime.now()));
+                return;
+            }
+            User sender = userDAO.findByUsername(senderUsername);
+            User receiver = userDAO.findByUsername(packet.getReceiverUsername());
+            Message savedMessage = messageDAO.sendMessage(sender.getId(), receiver.getId(), packet.getBody(), MessageStatus.PENDING);
+            if (savedMessage == null) {
+                throw new SQLException("Message could not be saved.");
+            }
+            ClientHandler receipentClient = registry.get(receiverUsername);
+            if(receipentClient != null) {
+                receipentClient.send(new MessagePacket(savedMessage.getMessageId(), senderUsername, receiverUsername, savedMessage.getBody(), 0, savedMessage.getTimestamp()));
+            }
+            System.out.println("Forwarding to: " + receiverUsername + " | online: " + (receipentClient != null));
+        } catch(SQLException e){
+            clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
+        }
     }
     private static void handleMessageStatus(MessageStatusPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
         System.out.println("Received MessageStatusPacket packet");
@@ -138,25 +170,25 @@ public class ServerPacketHandler {
             User receiverUser = userDAO.findByUsername(packet.getUsername());
             User senderUser = userDAO.findByUsername(clientHandler.getUserName());
             if(receiverUser == null){
-                clientHandler.send(new ErrorPacket(406, "No Such User", 0, now));
+                clientHandler.send(new ErrorPacket(406, "No Such User", 0, LocalDateTime.now()));
                 return;
             }
             if (senderUser == null) {
-                clientHandler.send(new ErrorPacket(420, "Unable to identify sender", 0, now));
+                clientHandler.send(new ErrorPacket(420, "Unable to identify sender", 0, LocalDateTime.now()));
                 return;
             }
             Contact contact = contactDAO.sendRequest(senderUser.getId(), receiverUser.getId());
             if(contact == null) {
-                clientHandler.send(new ErrorPacket(407, "Contact request already exists", 0, now));
+                clientHandler.send(new ErrorPacket(407, "Contact request already exists", 0, LocalDateTime.now()));
                 return;
             }
             
             ClientHandler receipentClient = registry.get(receiverUser.getUserName());
             if(receipentClient != null) {
-                receipentClient.send(new ContactRequestReceivedPacket(senderUser.getId(), receiverUser.getId(), senderUser.getUserName(), senderUser.getProfilePic(), 0, now));
+                receipentClient.send(new ContactRequestReceivedPacket(senderUser.getId(), receiverUser.getId(), senderUser.getUserName(), senderUser.getProfilePic(), 0, LocalDateTime.now()));
             }
         } catch(SQLException e){
-            clientHandler.send(new ErrorPacket(408, "Unable to send contact request currently!", 0, now));
+            clientHandler.send(new ErrorPacket(408, "Unable to send contact request currently!", 0, LocalDateTime.now()));
         }
     }
     private static void handleAddContactAccept(AddContactAcceptPacket packet, ClientHandler clientHandler, ClientRegistry registry) {

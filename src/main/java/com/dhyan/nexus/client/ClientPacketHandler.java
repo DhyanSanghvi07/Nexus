@@ -18,6 +18,7 @@ import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
 import com.dhyan.nexus.common.packets.user.UserInfoPacket;
 import com.dhyan.nexus.common.packets.user.UserStatusPacket;
+import com.dhyan.nexus.ui.MainFrame;
 
 /**
  *
@@ -72,11 +73,16 @@ public class ClientPacketHandler {
             client.loginSuccessful(packet.getUserInfo());
     }
     private static void handleRegisterResponse(RegisterResponsePacket packet, Client client) {
-        System.out.println("Here.....2");
         if(client != null)
             client.registerSuccessful(packet.getUserInfo());
     }
-    private static void handleMessage(MessagePacket packet, Client client) {}
+    private static void handleMessage(MessagePacket packet, Client client) {
+        System.out.println("In client Packet handler on receiving end!");
+        MainFrame mainFrame = client.getMainFrame();
+        if(mainFrame != null){
+            mainFrame.onMessageReceived(packet);
+        }
+    }
     private static void handleMessageStatus(MessageStatusPacket packet, Client client) {}
     private static void handleUserInfo(UserInfoPacket packet, Client client) {}
     private static void handleUserStatus(UserStatusPacket packet, Client client) {}
@@ -86,8 +92,9 @@ public class ClientPacketHandler {
     }
     private static void handleAddContactAccept(AddContactAcceptPacket packet, Client client) {}
     private static void handleError(ErrorPacket packet, Client client) {
+        System.out.println("--------------------------------------------------");
         String packetMessage = packet.getMessage();
-        System.out.println(packet.getCode());
+        System.out.println(packet.getCode() + ": " + packetMessage);
         switch(packet.getCode()) {
             case 405:
             case 401:
@@ -102,6 +109,11 @@ public class ClientPacketHandler {
             case 408:
                 client.displayAddFriendError(packetMessage);
                 break;
+            case 409:
+                System.out.println(packetMessage);
+                break;
+            case 500:
+                System.out.println(packetMessage);
         }
     }
     private static void handleTyping(TypingPacket packet, Client client) {}

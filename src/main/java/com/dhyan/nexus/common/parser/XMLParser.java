@@ -92,7 +92,7 @@ public class XMLParser {
                                             + "<timestamp>(.*?)</timestamp>\\s*"
                                             + "<payload>\\s*"
                                                 + "<messageId>(.*?)</messageId>\\s*"
-                                                + "<senderUserame>(.*?)</senderUserame>\\s*"
+                                                + "<senderUsername>(.*?)</senderUsername>\\s*"
                                                 + "<receiverUsername>(.*?)</receiverUsername>\\s*"
                                                 + "<body>(.*?)</body>\\s*"
                                             + "</payload>\\s*"

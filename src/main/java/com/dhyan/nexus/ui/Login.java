@@ -466,17 +466,17 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_txtEmailFocusLost
 
     private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
-        if(txtPassword.getPassword().equals("@*@*@*@*"))
+        if(new String(txtPassword.getPassword()).equals("@*@*@*@*"))
             txtPassword.setText("");
         SepPassword.setForeground(PRIMARY);
     }//GEN-LAST:event_txtPasswordFocusGained
 
     private void txtPasswordFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusLost
-        if(txtPassword.getPassword().equals(""))
+        if(new String(txtPassword.getPassword()).isBlank())
             txtPassword.setText("@*@*@*@*");
         SepPassword.setForeground(SOFT_GREY);
     }//GEN-LAST:event_txtPasswordFocusLost
-
+    
     private void lblHeaderMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblHeaderMousePressed
         mouseX = evt.getX();
         mouseY = evt.getY();
@@ -500,6 +500,7 @@ public class Login extends javax.swing.JFrame {
         if(isValid(email, password)) {
             client.sendPacket(new LoginPacket(0, LocalDateTime.now(), email, PasswordUtil.hash(password)));
         }
+        System.out.println("len=" + password.length() + " hash=" + PasswordUtil.hash(password));
     }//GEN-LAST:event_BtnSubmitMouseClicked
 
     private boolean isValid(String email, String password) {
@@ -507,8 +508,13 @@ public class Login extends javax.swing.JFrame {
         lblEmailError.setText("");
         lblPasswordError.setText("");
         
-        if(email.isBlank() || password.isBlank()) {
-            lblMainError.setText("Please fill all fields!");
+        if(email.isBlank()) {
+            lblMainError.setText("Email required!");
+            return false;
+        }
+        
+        if (password.equals("@*@*@*@*")) {
+            lblPasswordError.setText("Password required!");
             return false;
         }
         

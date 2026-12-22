@@ -15,6 +15,7 @@ import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
+import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
@@ -80,6 +81,8 @@ public class Serializer {
                 return getMessageDetails((MessagePacket) packet);
             case PacketType.MESSAGE_STATUS:
                 return getMessageStatusDetails((MessageStatusPacket) packet);
+            case PacketType.GET_CONVERSATION:
+                return getGetConversationDetails((GetConversationPacket) packet);
             case PacketType.USER_INFO:
                 return getUserInfoDetails((UserInfoPacket) packet);
             case PacketType.USER_STATUS:
@@ -123,11 +126,9 @@ public class Serializer {
                 + packet.getPasswordHash()
                 + "</passwordHash>";
     }
-    
     private static String getRegisterResponseDetails(RegisterResponsePacket packet) {
         return getUserInfoDetails(packet.getUserInfo());
     }
-    
     private static String getLogoutDetails(LogoutPacket packet) {
         return "";
     }
@@ -152,6 +153,11 @@ public class Serializer {
                 + "<status>"
                 + packet.getStatus()
                 + "</status>";
+    }
+    private static String getGetConversationDetails(GetConversationPacket packet) {
+        return "<otherUsername>"
+                + packet.getOtherUsername()
+                + "</otherUsername>";
     }
     private static String getUserInfoDetails(UserInfoPacket packet) {
         return "<userId>"

@@ -17,6 +17,7 @@ import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
+import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
@@ -104,6 +105,14 @@ public class XMLParser {
                                             + "<payload>\\s*"
                                                 + "<messageId>(.*?)</messageId>\\s*"
                                                 + "<status>(.*?)</status>\\s*"
+                                            + "</payload>\\s*"
+                                    + "</packet>");
+        put(PacketType.GET_CONVERSATION, "<packet>\\s*"
+                                            + "<type>(.*?)</type>\\s*"
+                                            + "<packetId>(.*?)</packetId>\\s*"
+                                            + "<timestamp>(.*?)</timestamp>\\s*"
+                                            + "<payload>\\s*"
+                                                + "<otherUsername>(.*?)</otherUsername>\\s*"
                                             + "</payload>\\s*"
                                     + "</packet>");
         put(PacketType.USER_INFO, "<packet>\\s*"
@@ -221,6 +230,8 @@ public class XMLParser {
                 return new MessagePacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), packetId, timestamp);
             case PacketType.MESSAGE_STATUS:
                 return new MessageStatusPacket(Integer.parseInt(matcher.group(4)), MessageStatus.valueOf(matcher.group(5)), packetId, timestamp);
+            case PacketType.GET_CONVERSATION:
+                return new GetConversationPacket(matcher.group(4), packetId, timestamp);
             case PacketType.USER_INFO:
                 return new UserInfoPacket(Integer.parseInt(matcher.group(4)), matcher.group(5), matcher.group(6), matcher.group(7), matcher.group(8).getBytes(), packetId, timestamp);
             case PacketType.USER_STATUS:

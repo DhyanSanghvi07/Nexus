@@ -8,6 +8,7 @@ import com.dhyan.nexus.client.Client;
 import com.dhyan.nexus.client.model.ClientContact;
 import com.dhyan.nexus.client.model.ContactRequest;
 import com.dhyan.nexus.common.packets.auth.LogoutPacket;
+import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -16,8 +17,10 @@ import java.awt.FlowLayout;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
@@ -34,7 +37,7 @@ public class MainFrame extends javax.swing.JFrame {
     private final ContactsNavigationPanel contactsNavigationPanel;
     private ClientContact selectedContact = null;
     private final Map<String, List<MessagePacket>> chatHistory = new HashMap<>();
-
+    private final Set<String> loadedConversations = new HashSet<>();
     /**
      * Creates new form MainFrame
      * @param client
@@ -96,6 +99,11 @@ public class MainFrame extends javax.swing.JFrame {
     
     public void openConversation(ClientContact contact) {
         selectedContact = contact;
+        String otherUser = selectedContact.getUsername();
+        if(loadedConversations.add(otherUser)){
+            chatHistory.put(otherUser, new ArrayList<>());
+            client.sendPacket(new GetConversationPacket(otherUser, 0, LocalDateTime.now()));
+        }
         ChatPanel.removeAll();
         List<MessagePacket> messages = chatHistory.getOrDefault(contact.getUsername(), new ArrayList<>());
         for(MessagePacket message : messages){
@@ -491,12 +499,17 @@ public class MainFrame extends javax.swing.JFrame {
     }
     
     public void onMessageReceived(MessagePacket packet){
-        String sender = packet.getSenderUsername();
-        System.out.println("Received from: [" + sender + "] body: " + packet.getBody());
-        chatHistory.computeIfAbsent(sender, key -> new ArrayList<>()).add(packet);
+        boolean isMine = packet.getSenderUsername().equals(client.getUsername());
+        String otherUser = isMine ? packet.getReceiverUsername() : packet.getSenderUsername();
         
-        if(selectedContact != null && selectedContact.getUsername().equals(sender)){
-            addOtherMessage(packet.getBody());
+        chatHistory.computeIfAbsent(otherUser, key -> new ArrayList<>()).add(packet);
+        
+        if(selectedContact != null && selectedContact.getUsername().equals(otherUser)){
+            if (isMine) {
+                addMyMessage(packet.getBody());
+            } else {
+                addOtherMessage(packet.getBody());
+            }
         }
     }
     

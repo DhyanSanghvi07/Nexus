@@ -15,6 +15,7 @@ import com.dhyan.nexus.common.packets.auth.RegisterResponsePacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactAcceptPacket;
 import com.dhyan.nexus.common.packets.contacts.AddContactRequestPacket;
 import com.dhyan.nexus.common.packets.contacts.ContactRequestReceivedPacket;
+import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.common.packets.messages.MessagePacket;
 import com.dhyan.nexus.common.packets.messages.MessageStatusPacket;
 import com.dhyan.nexus.common.packets.messages.TypingPacket;
@@ -55,6 +56,9 @@ public class ServerPacketHandler {
             case PacketType.MESSAGE_STATUS:
                 handleMessageStatus((MessageStatusPacket) packet, clientHandler, registry);
                 break;    
+            case PacketType.GET_CONVERSATION:
+                handleGetConversation((GetConversationPacket) packet, clientHandler, registry);
+                break;
             case PacketType.USER_INFO:
                 handleUserInfo((UserInfoPacket) packet, clientHandler, registry);
                 break;    
@@ -94,13 +98,6 @@ public class ServerPacketHandler {
                 clientHandler.setUserName(userName);
                 registry.add(userName, clientHandler);
                 clientHandler.send(new LoginResponsePacket(0, LocalDateTime.now(), userInfo));
-                List<Message> pendingMessages = messageDAO.getPendingMessages(user.getId());
-                for(Message msg: pendingMessages){
-                    User senderUser = userDAO.findById(msg.getSenderId());
-                    if(senderUser != null) {
-                        clientHandler.send(new MessagePacket(msg.getMessageId(), senderUser.getUserName(), userName, msg.getBody(), 0, msg.getTimestamp()));
-                    }
-                }
             } else {
                 clientHandler.send(new ErrorPacket(401, "Invalid Credentials", 0, LocalDateTime.now()));
                 System.out.println("Failed!!");
@@ -176,6 +173,22 @@ public class ServerPacketHandler {
     }
     private static void handleMessageStatus(MessageStatusPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
         System.out.println("Received MessageStatusPacket packet");
+    }
+    private static void handleGetConversation(GetConversationPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
+        try {
+            User me = userDAO.findByUsername(clientHandler.getUserName());
+            User other = userDAO.findByUsername(packet.getOtherUsername());
+            if(me == null || other == null)
+                return;
+            List<Message> conversation = messageDAO.getConversation(me.getId(), other.getId());
+            for(Message msg : conversation){
+                String sender = (msg.getSenderId() == me.getId()) ? me.getUserName() : other.getUserName();
+                String receiver = (msg.getReceiverId()== me.getId()) ? me.getUserName() : other.getUserName();
+                clientHandler.send(new MessagePacket(msg.getMessageId(), sender, receiver, msg.getBody(), 0, msg.getTimestamp()));
+            }
+        } catch(SQLException e){
+            clientHandler.send(new ErrorPacket(500, e.getMessage(), 0, LocalDateTime.now()));
+        }
     }
     private static void handleUserInfo(UserInfoPacket packet, ClientHandler clientHandler, ClientRegistry registry) {
         System.out.println("Received UserInfoPacket packet");

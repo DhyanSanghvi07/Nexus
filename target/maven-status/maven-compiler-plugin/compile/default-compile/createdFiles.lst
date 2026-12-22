@@ -65,5 +65,6 @@ com\dhyan\nexus\ui\MainFrame$2.class
 com\dhyan\nexus\ui\MainFrame$5.class
 com\dhyan\nexus\client\model\ClientContact$Builder.class
 com\dhyan\nexus\ui\Register$2.class
+com\dhyan\nexus\common\packets\messages\GetConversationPacket.class
 com\dhyan\nexus\common\enums\MessageStatus.class
 com\dhyan\nexus\ui\Login$4.class

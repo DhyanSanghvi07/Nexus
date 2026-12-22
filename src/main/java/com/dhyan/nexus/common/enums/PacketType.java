@@ -14,6 +14,7 @@ public enum PacketType {
     LOGOUT,
     MESSAGE,
     MESSAGE_STATUS,
+    GET_CONVERSATION,
     USER_INFO,
     USER_STATUS,
     TYPING,

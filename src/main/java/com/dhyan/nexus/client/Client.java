@@ -13,6 +13,7 @@ import com.dhyan.nexus.ui.MainFrame;
 import java.io.IOException;
 import java.net.Socket;
 import com.dhyan.nexus.client.model.User;
+import com.dhyan.nexus.common.packets.messages.GetConversationPacket;
 import com.dhyan.nexus.ui.Register;
 import java.util.ArrayList;
 import java.util.List;
